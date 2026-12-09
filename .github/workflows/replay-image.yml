@@ -3,13 +3,7 @@ name: Build and verify Evaluation 3 replay image
 on:
   workflow_dispatch:
   push:
-    paths:
-      - .dockerignore
-      - BTProp/reccon/**
-      - BTProp/pipeline_v2/111_ifqa_same_cohort_report.py
-      - reports/raw_json/ifqa_full32_same_cohort_20261208.json
-      - submission/te3/v3.0/**
-      - .github/workflows/replay-image.yml
+    branches: [main]
 
 permissions:
   contents: read
