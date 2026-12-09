@@ -1,0 +1,28 @@
+# Local environments and credentials
+.venv/
+.venv_*/
+venv/
+.env
+.env.*
+*.pem
+*.key
+.netrc
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Model weights, data, and generated results
+*.safetensors
+*.bin
+*.pt
+*.arrow
+*.parquet
+*.tar
+*.tar.gz
+*.zip
+BTProp/data/*.json
+BTProp/runs/
+BENGAL-RLCR-Boolean/outputs/
+BENGAL-RLCR-Boolean/runs/
+BENGAL-RLCR-Boolean/data/BTProp/built/
+submission/te3/drive/

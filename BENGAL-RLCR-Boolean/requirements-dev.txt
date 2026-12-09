@@ -1,0 +1,29 @@
+# Local development / pre-flight dependencies for the boolean True/False domain.
+#
+# Enough to build the dataset, run the test suite, and run
+# scripts/check_boolean_setup.py on a laptop. Deliberately excludes torch, trl,
+# vllm and flash-attn: those are cluster-only, and keeping them out is what makes
+# the local loop fast.
+#
+#   pip install -r requirements-dev.txt
+#   python data/creation_scripts/btprop.py
+#   pytest tests/ -v
+#   python scripts/check_boolean_setup.py --config configs/Qwen3-8B/boolean/RLCR-smoke.yaml
+#
+# The last two are only needed for notebooks/results-run1.ipynb. Everything above
+# works without them, and scripts/boolean_report.py imports matplotlib lazily so the
+# dataframe half of the report runs on a bare install.
+#
+# ipykernel is enough to run the notebook inside VS Code / Cursor. Add `jupyter` too
+# if you want the standalone browser interface.
+
+datasets
+numpy
+pandas
+pyarrow
+pyyaml
+pytest
+scikit-learn
+
+matplotlib
+ipykernel

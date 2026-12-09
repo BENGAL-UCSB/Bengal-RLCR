@@ -1,0 +1,35 @@
+compute_environment: LOCAL_MACHINE
+debug: false
+deepspeed_config:
+  # MUST match gradient_accumulation_steps in the training config
+  # (configs/Qwen3-8B/boolean/RLCR-8gpu.yaml). Halved from 64 because the process
+  # count doubled from 4 to 8 -- generation_batch_size is
+  # per_device_train_batch_size x num_processes x gradient_accumulation_steps, so
+  # 8 x 8 x 32 = 2048, identical to the 4-GPU shape (8 x 4 x 64). The paper's README
+  # warns that lowering generation_batch_size causes instability; this keeps it fixed.
+  gradient_accumulation_steps: 32
+  gradient_clipping: 1.0
+  offload_optimizer_device:  none
+  offload_param_device: none
+  zero3_init_flag: false
+  # Stage 2, deliberately NOT 3. Stage 3 would also shard the 15.26 GiB bf16 weight
+  # replica, but GRPO_Trainer.py:502-503 hardcodes `gather_if_zero3 = nullcontext`,
+  # so _move_model_to_vllm would push empty parameter shards into vLLM -- silently,
+  # with no error. Do not raise this without fixing that first.
+  zero_stage: 2
+distributed_type: DEEPSPEED
+downcast_bf16: 'no'
+enable_cpu_affinity: false
+machine_rank: 0
+main_training_function: main
+mixed_precision: bf16
+num_machines: 1
+# Overridden by --num_processes 8 on the accelerate launch line, same as the
+# original deepspeed.yaml (which also says 1 and is launched with 4).
+num_processes: 1
+rdzv_backend: static
+same_network: true
+tpu_env: []
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: false

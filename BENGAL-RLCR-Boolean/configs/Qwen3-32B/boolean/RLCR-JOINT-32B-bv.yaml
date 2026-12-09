@@ -1,0 +1,63 @@
+# Joint RLCR 32B (Qwen3-32B on Blue Vela 8x H100/H200)
+#
+# 8 GPUs x per_device 1 x grad_accum 60 = 480 completions/step (divisible by num_generations 8).
+# Entrypoint: rl_runner.py
+
+model_name_or_path: Qwen/Qwen3-32B
+run_name: "RLCR-JOINT-32B"
+output_dir: outputs/RLCR-JOINT-32B
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: sdpa
+
+dataset_name: data/v2-joint-ctx/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+num_processes: 1
+
+bf16: true
+beta: 0.01
+eval_strategy: "no"
+eval_steps: 50
+eval_on_start: false
+format_pattern: "tabc"
+gradient_accumulation_steps: 60
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-06
+log_level: info
+logging_steps: 4
+logging_strategy: steps
+lr_scheduler_type: constant_with_warmup
+max_prompt_length: 3072
+max_completion_length: 1024
+max_steps: 48
+num_generations: 8
+num_iterations: 1
+num_train_epochs: 1
+overwrite_output_dir: false
+per_device_eval_batch_size: 4
+per_device_train_batch_size: 1
+push_to_hub: false
+report_to:
+- none
+reward_funcs: ["format","accuracy","brier","mean_confidence","confidence_one_or_zero"]
+reward_weights: [0.5,0.35,0.65,0.000001,0.000001]
+save_strategy: "steps"
+save_steps: 4
+save_total_limit: null
+scale_rewards: false
+seed: 45
+sys_prompt_name: "tabc_long"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_cudagraph_capture_sizes: [1, 2, 4, 8]
+vllm_enforce_eager: true
+vllm_gpu_memory_utilization: 0.19
+vllm_mode: colocate
+vllm_tensor_parallel_size: 8
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean

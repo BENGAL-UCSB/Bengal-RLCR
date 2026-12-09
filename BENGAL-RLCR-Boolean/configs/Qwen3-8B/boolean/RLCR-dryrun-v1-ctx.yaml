@@ -1,0 +1,94 @@
+# Phase-3 wiring check: same throwaway 2-step dry run as RLCR-dryrun.yaml, but
+# pointed at the new evidence-augmented v1-ctx dataset (statement + BM25
+# evidence, no reasoning slot -- see BENGAL/memory/接入计划.md Phase 3 and
+# data/creation_scripts/btprop.py --with_evidence).
+#
+# Diff from RLCR-dryrun.yaml:
+#   model_name_or_path  Qwen/Qwen3-8B
+#                        Qwen/Qwen3-8B
+#     The original path is a different cluster's local mirror and does not
+#     exist on this machine; this machine's Qwen3-8B copy is already the one
+#     serving the Phase 1/2 judge and belief-head vLLM endpoints, so training
+#     starts from the identical weights.
+#   dataset_name         data/BTProp/built/v0/hf_files -> data/BTProp/built/v1-ctx/hf_files
+#     v1-ctx's `problem` column is BELIEF_TASK_TEMPLATE_EVIDENCE (statement +
+#     evidence), not the closed-book BELIEF_TASK_TEMPLATE v0 trained on.
+#   max_prompt_length    1024 -> 2048
+#     v1-ctx prompts carry a retrieved evidence block. Measured with this same
+#     model's tokenizer over the full built train/val/test splits: median ~687
+#     tokens, p99 <=919, max 1461 (train). GRPO_Trainer.py truncates prompts by
+#     keeping only the LAST max_prompt_length tokens
+#     (`prompt_ids[:, -self.max_prompt_length:]`), which for this template
+#     would silently drop the STATEMENT/EVIDENCE and keep only the trailing
+#     instruction sentence if max_prompt_length were left at 1024. 2048 clears
+#     the observed max with headroom.
+# run_name/output_dir distinct so this never collides with RLCR-dryrun's.
+#
+# Everything else (batch sizes, num_generations, reward_funcs, max_steps=2,
+# save_strategy=no, report_to=none) is identical to RLCR-dryrun.yaml on
+# purpose -- this only exercises the new data/template through the existing
+# DeepSpeed + vLLM-colocate mechanics, nothing else changes.
+#
+# Usage (4 free GPUs, e.g. 4-7 on this host):
+#   CUDA_VISIBLE_DEVICES=4,5,6,7 accelerate launch --num_processes 4 \
+#       --config_file deepspeed.yaml \
+#       rl_runner_boolean.py --config configs/Qwen3-8B/boolean/RLCR-dryrun-v1-ctx.yaml
+
+# Model arguments
+model_name_or_path: Qwen/Qwen3-8B
+run_name: "RLCR-boolean-dryrun-v1-ctx"
+output_dir: runs/RLCR-boolean-dryrun-v1-ctx
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: flash_attention_2
+
+# Data training arguments
+dataset_name: data/BTProp/built/v1-ctx/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+# Num processes is less by 1 as vLLM is using 1 GPU
+num_processes: 1
+
+# GRPO trainer config
+bf16: true
+beta: 0.0
+eval_strategy: "steps"
+eval_steps: 2
+eval_on_start: false
+format_pattern: "think_analysis_belief"
+gradient_accumulation_steps: 64
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1e-06
+log_level: info
+logging_steps: 1
+logging_strategy: steps
+lr_scheduler_type: constant_with_warmup
+max_prompt_length: 2048
+max_completion_length: 1536
+max_steps: 2
+num_generations: 32
+num_iterations: 1
+num_train_epochs: 1
+overwrite_output_dir: true
+per_device_eval_batch_size: 32
+per_device_train_batch_size: 8
+push_to_hub: false
+report_to:
+- none
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+reward_weights: [0.5,0.5,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
+save_strategy: "no"
+save_steps: 60
+save_total_limit: 1
+scale_rewards: false
+seed: 43
+sys_prompt_name: "belief_analysis"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_gpu_memory_utilization: 0.4
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean

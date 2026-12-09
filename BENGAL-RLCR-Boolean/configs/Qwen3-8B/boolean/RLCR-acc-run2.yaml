@@ -1,0 +1,149 @@
+# ACCURACY-TERM ARM, v1 dataset: RLCR-faithful objective, five epochs. Matched partner to
+# RLCR-brier-run2.yaml.
+#
+# Objective
+# ---------
+#   R = 0.5*format + 0.5*brier + 0.5*derived_accuracy
+#
+# This is the paper's objective. The control arm drops the third term, which is a real
+# deviation from published RLCR. The Brier-only variant exists because a 0/1 correctness
+# indicator is discontinuous at b=0.5 on a binary task while Brier stays smooth, so it is
+# called belief-Brier RL rather than RLCR in any writeup.
+#
+# The ONLY difference from RLCR-brier-run2.yaml
+# -------------------------------------------
+#   reward_weights index 2 (derived_accuracy): 0.000001 -> 0.5
+#
+# Everything else is identical, so the objective is the only variable.
+#
+# Weighting derived_accuracy reinstates the discontinuity at b = 0.5 -- a ~500x larger jump
+# than pure Brier (total reward steps 0.001 -> 0.501 across b = 0.499 -> 0.501). That is
+# the whole point of this arm, and this file and RLCR-acc-8gpu*.yaml are the only configs
+# that should ever do it. The preflight WARNS rather than fails, so an accidental weighting
+# still surfaces:
+#   expect PASSED with EXACTLY 2 warnings -- weighted correctness reward, and
+#   derived_accuracy not being format-gated (reward_fns_boolean.py:225).
+# Zero warnings here means the weight silently failed to apply.
+#
+# The un-gated accuracy term was checked on v0 and did not misbehave: run 2's format reward
+# tracked the control's almost exactly and reached 1.0 sooner, not later.
+# Exposure is largest early, while malformed rollouts are still ~2.5%, so keep an eye on it
+# on v1 -- different data, so that check does not transfer for free.
+#
+# `reward` itself is NOT comparable between the two arms: this one adds 0.5 x
+# derived_accuracy, so its total sits roughly 0.3 higher for free. Compare the component
+# metrics, never `reward`.
+#
+# What is new relative to the v0 pair
+# -----------------------------------
+# Dataset v1 replaces v0 entirely -- different sources (exfever, hover, ifqa, scifact
+# instead of factchd + wikibio), 13,678 train rows instead of 5,754, and a grouped split
+# that drops any statement whose text appears in a BTProp eval split. The v0 results are
+# NOT a baseline for these runs. Only the OOD set carries over, copied byte-identical from
+# v0 (631 rows, 74.8% true), so OOD numbers stay comparable across dataset versions.
+#
+# Step arithmetic: 8 x 8 x 32 = 2,048 completions/step / num_generations 32 = 64 prompts
+# per step, so 13,678 / 64 = 213 steps/epoch and five epochs is 1,065 steps -- more
+# optimizer steps than ten epochs on v0 would have been (890).
+#
+# Disk and time
+# -------------
+# save_steps 40 over 1,065 steps = 27 checkpoints, ~3.5 TB unstripped.
+# `checkpoint_retention.StripOptimizerStateCallback` (registered by rl_runner_boolean.py)
+# strips optimizer state behind the newest two after every save, holding this to ~672 GB
+# and ~12 GB/hour rather than ~98. Expect ~36-53 h depending on s/step.
+#
+# What to watch
+# -------------
+# * `completions/clipped_ratio` MUST be 0.0 -- a clipped completion loses its <belief> tag
+#   and scores WORST_BRIER_REWARD = -1.0, so clipping poisons the reward rather than
+#   degrading gracefully. v1 statements are 1.6x longer than v0's.
+# * `rewards/format_reward_boolean` -> 1.0, and compare its early trajectory against the
+#   control arm's; that is the un-gated-accuracy check described above.
+# * `rewards/derived_accuracy` is the thing being optimised here, so the two arms are NOT
+#   comparable on this axis -- it is a diagnostic in the control and a target here.
+# * `rewards/between_prompt_belief_std` must stay well above 0.
+#
+# Preflight, then run:
+#   python data/creation_scripts/btprop.py --version v1
+#   python scripts/check_boolean_setup.py --config configs/Qwen3-8B/boolean/RLCR-acc-run2.yaml --num-processes 8
+#   bsub < submit/submit_boolean_acc_run2.sh
+
+# Model arguments
+model_name_or_path: Qwen/Qwen3-8B
+run_name: "RLCR-boolean-acc-run2"
+# NEW directory. Never point a fresh run at an existing one: rl_runner_boolean.py calls
+# newest_resumable_checkpoint() unconditionally and `overwrite_output_dir` does not gate it.
+output_dir: runs/RLCR-boolean-acc-run2
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: flash_attention_2
+
+# Data training arguments
+dataset_name: data/BTProp/built/v1/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+# Inert -- accelerate takes the world size from --num_processes on the launch line.
+num_processes: 1
+
+# GRPO trainer config
+bf16: true
+beta: 0.0
+eval_strategy: "steps"
+# 50, not the v0 pair's 25. v1's validation split is 1,708 rows against v0's 716, so each
+# in-loop eval costs ~2.4x more. The REPORTED numbers never come from here -- they come
+# from evaluation_boolean.py on the saved checkpoints, at temperature 0, on test and OOD.
+eval_steps: 50
+eval_on_start: false
+format_pattern: "think_analysis_belief"
+# MUST match deepspeed_8gpu.yaml. Holds generation_batch_size at 8 x 8 x 32 = 2048.
+gradient_accumulation_steps: 32
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1e-06
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+# Constant after warmup, so extending this run later by raising num_train_epochs and
+# resuming is LR-equivalent to having trained longer from the start.
+lr_scheduler_type: constant_with_warmup
+max_prompt_length: 1024
+max_completion_length: 1536
+max_steps: -1
+num_generations: 32
+num_iterations: 1
+# Five epochs = 1,065 steps at 213 steps/epoch. Matches RLCR-brier-run2.yaml so the curves
+# overlay.
+num_train_epochs: 5
+overwrite_output_dir: true
+per_device_eval_batch_size: 32
+per_device_train_batch_size: 8
+push_to_hub: false
+report_to:
+- wandb
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+# THE ONLY SUBSTANTIVE DIFFERENCE from RLCR-brier-run2.yaml: index 2 (derived_accuracy) is
+# 0.5 here and 1e-6 there. Order and length unchanged (13 entries);
+# GRPO_Trainer.py:244 requires len(reward_weights) == len(reward_funcs).
+reward_weights: [0.5,0.5,0.5,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
+save_strategy: "steps"
+# 40 over 1,065 steps = 27 checkpoints. Chosen by preemption exposure, not disk: a requeue
+# loses up to 40 steps, ~81 min at 121 s/step.
+save_steps: 40
+# null, not 1. At 1 each new save deletes the oldest, weights included. The submit guard
+# hard-fails if this is set.
+save_total_limit: null
+# Must stay false. The reward-scale cancellation that makes the two arms comparable
+# depends on it -- see RLCR-acc-8gpu.yaml's header.
+scale_rewards: false
+# Same seed as every prior run, and as the control arm.
+seed: 43
+sys_prompt_name: "belief_analysis"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_gpu_memory_utilization: 0.4
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean

@@ -1,0 +1,81 @@
+# CONTROL ARM, v1-ctx (Phase 3): belief-Brier only, five epochs. Matched partner
+# to RLCR-acc-v1-ctx.yaml.
+#
+# Diff from RLCR-brier-run2.yaml (closed-book v1):
+#   dataset_name         data/BTProp/built/v1/hf_files -> v1-ctx/hf_files
+#     `problem` is BELIEF_TASK_TEMPLATE_EVIDENCE (statement + BM25 evidence).
+#     No PRIOR REASONING slot -- Phase 1 showed it leaks the judge's p_true.
+#   max_prompt_length    1024 -> 2048
+#     v1-ctx train max is 1461 tokens; GRPO keeps only the LAST
+#     max_prompt_length tokens, so 1024 would drop STATEMENT/EVIDENCE and
+#     leave the trailing instruction. Measured in RLCR-dryrun-v1-ctx.yaml.
+#   run_name / output_dir  new, never reuse run2's directory
+#
+# The ONLY difference from RLCR-acc-v1-ctx.yaml is reward_weights index 2
+# (derived_accuracy): 0.5 -> 0.000001.
+#
+# Build first (do not overwrite the closed-book v1 build):
+#   python data/creation_scripts/btprop.py --version v1 --out_version v1-ctx \
+#       --with_evidence --bm25_url http://127.0.0.1:8321
+#   python scripts/check_boolean_setup.py \
+#       --config configs/Qwen3-8B/boolean/RLCR-brier-v1-ctx.yaml --num-processes 8
+#
+# Local 2-step wiring check (different model path): RLCR-dryrun-v1-ctx.yaml.
+
+# Model arguments
+model_name_or_path: Qwen/Qwen3-8B
+run_name: "RLCR-boolean-brier-v1-ctx"
+output_dir: runs/RLCR-boolean-brier-v1-ctx
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: flash_attention_2
+
+# Data training arguments
+dataset_name: data/BTProp/built/v1-ctx/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+num_processes: 1
+
+# GRPO trainer config
+bf16: true
+beta: 0.0
+eval_strategy: "steps"
+eval_steps: 50
+eval_on_start: false
+format_pattern: "think_analysis_belief"
+gradient_accumulation_steps: 32
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1e-06
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+lr_scheduler_type: constant_with_warmup
+max_prompt_length: 2048
+max_completion_length: 1536
+max_steps: -1
+num_generations: 32
+num_iterations: 1
+num_train_epochs: 5
+overwrite_output_dir: true
+per_device_eval_batch_size: 32
+per_device_train_batch_size: 8
+push_to_hub: false
+report_to:
+- wandb
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+reward_weights: [0.5,0.5,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
+save_strategy: "steps"
+save_steps: 40
+save_total_limit: null
+scale_rewards: false
+seed: 43
+sys_prompt_name: "belief_analysis"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_gpu_memory_utilization: 0.4
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean

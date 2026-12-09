@@ -1,0 +1,23 @@
+[
+
+{
+    "dataset_name": "data/BTProp/built/v0/hf_dict",
+    "split": "test",
+    "hash_key": "problem",
+    "store_name": "eval_outputs/Boolean-models/test",
+    "gpu_memory_utilization": 0.9,
+    "log_path": "results/Boolean-models/test"
+},
+{   "name":"Base",
+"model": "Qwen/Qwen3-8B",
+"check_fn": "belief_verifier",
+"sys_prompt_name": "belief_analysis",
+"vllm_task": ["belief_at_end"]
+},
+{   "name":"RLCR",
+"model": "runs/RLCR-boolean-brier",
+"check_fn": "belief_verifier",
+"sys_prompt_name": "belief_analysis",
+"vllm_task": ["belief_at_end"]
+}
+]

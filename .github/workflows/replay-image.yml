@@ -1,0 +1,49 @@
+name: Build and verify Evaluation 3 replay image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .dockerignore
+      - BTProp/reccon/**
+      - BTProp/pipeline_v2/111_ifqa_same_cohort_report.py
+      - reports/raw_json/ifqa_full32_same_cohort_20261208.json
+      - submission/te3/v3.0/**
+      - .github/workflows/replay-image.yml
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build linux amd64 image
+        run: docker build --platform linux/amd64 -f submission/te3/v3.0/Dockerfile.replay -t bengal-rlcr-replay:3.0 .
+      - name: Check image architecture and user
+        run: |
+          test "$(docker image inspect -f '{{.Architecture}}' bengal-rlcr-replay:3.0)" = amd64
+          test "$(docker image inspect -f '{{.Config.User}}' bengal-rlcr-replay:3.0)" = 1001:1001
+      - name: Download archived inputs and verify replay
+        run: |
+          mkdir -p "$RUNNER_TEMP/bengal-output"
+          chmod 0777 "$RUNNER_TEMP/bengal-output"
+          docker run --rm --platform linux/amd64 -e DOWNLOAD_INPUTS=1 \
+            -v "$RUNNER_TEMP/bengal-output:/output" bengal-rlcr-replay:3.0
+          cmp reports/raw_json/ifqa_full32_same_cohort_20261208.json \
+            "$RUNNER_TEMP/bengal-output/ifqa_full32_same_cohort.json"
+          test "$(stat -c %u "$RUNNER_TEMP/bengal-output/ifqa_full32_same_cohort.json")" = 1001
+      - name: Save transfer image and checksum
+        run: |
+          docker save -o "$RUNNER_TEMP/bengal-rlcr-replay-3.0.tar" bengal-rlcr-replay:3.0
+          cd "$RUNNER_TEMP"
+          sha256sum bengal-rlcr-replay-3.0.tar > bengal-rlcr-replay-3.0.tar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bengal-rlcr-replay-3.0-linux-amd64
+          path: |
+            ${{ runner.temp }}/bengal-rlcr-replay-3.0.tar
+            ${{ runner.temp }}/bengal-rlcr-replay-3.0.tar.sha256
+          retention-days: 30

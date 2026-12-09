@@ -1,0 +1,71 @@
+# RLCR-CRED 32B v5 Optimal (Qwen3-32B on Blue Vela 4x H200)
+#
+# Empirically validated optimal Stage-5 recipe:
+#   1. Clean dataset v8-cred-opt (32B-QA + native 35B verify, spread-only on train, NO reader-guide boilerplate
+#      which degraded held-out/IFQA by 1.7-2.9 AUROC, 15% light p_true dropout).
+#   2. max_completion_length: 2048 (~98% natural completion rate on clean prompts) + mask_truncated_completions: true
+#      (DAPO clean Brier baseline so the ~2% clipped traces never distort group mean or penalize deep reasoning).
+#   3. Fast & preemption-proof on 4xH200 (141 GiB): CUDA graphs enabled (vllm_enforce_eager: false, util: 0.30),
+#      grad_accum: 24 (matching deepspeed_4gpu_h200_32b_ga24.yaml -> 96 completions = 12 unique chains/step),
+#      save_steps: 2 (~20 min per checkpoint so gpu-low preemption never loses progress), max_steps: 40.
+#   4. Clamped k3 KL estimator (beta: 0.005, zero KL explosion), lr: 1.0e-6.
+
+model_name_or_path: Qwen/Qwen3-32B
+run_name: "RLCR-CRED-32B-v5-opt"
+output_dir: outputs/RLCR-CRED-32B-v5-opt
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: sdpa
+
+dataset_name: data/v8-cred-opt/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+num_processes: 1
+
+bf16: true
+beta: 0.005
+eval_strategy: "no"
+eval_steps: 50
+eval_on_start: false
+format_pattern: "think_analysis_belief"
+gradient_accumulation_steps: 24
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-06
+log_level: info
+logging_steps: 1
+logging_strategy: steps
+lr_scheduler_type: constant_with_warmup
+mask_truncated_completions: true
+max_prompt_length: 3584
+max_completion_length: 2048
+max_steps: 40
+num_generations: 8
+num_iterations: 1
+num_train_epochs: 1
+overwrite_output_dir: false
+per_device_eval_batch_size: 4
+per_device_train_batch_size: 1
+push_to_hub: false
+report_to:
+- none
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+reward_weights: [0.5,1.0,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
+save_strategy: "steps"
+save_steps: 1
+save_total_limit: 20
+scale_rewards: false
+seed: 45
+sys_prompt_name: "belief_analysis"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_cudagraph_capture_sizes: [1, 2, 4, 8]
+vllm_enforce_eager: false
+vllm_gpu_memory_utilization: 0.30
+vllm_mode: colocate
+vllm_tensor_parallel_size: 4
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean

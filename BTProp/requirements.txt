@@ -1,0 +1,18 @@
+# pipeline (stages/, reccon/, eval/, baselines/)
+openai>=1.40
+pyyaml
+requests
+tqdm
+numpy
+scipy              # reccon/context_search.py (BM25 over a document's paragraphs)
+scikit-learn
+transformers       # tokenizers: the document budgets (context_full, context_attn), eval/mit_baseline.py
+huggingface_hub    # model and tokenizer downloads at pinned revisions
+
+# serving/
+aiohttp            # lb_proxy.py
+fastapi
+uvicorn
+pydantic
+pyserini           # the BM25 index and server (needs Java 21)
+# the models are served with vLLM (tested with 0.23) in its own environment: VLLM_PY

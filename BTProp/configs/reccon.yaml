@@ -1,0 +1,159 @@
+# ReCCon: every setting of the pipeline and the baselines.
+#
+# Each script reads the section named after it. A command-line flag overrides the
+# key of the same name (--max_workers 8), and ${VAR:-default} reads the environment,
+# so a server can move without editing this file (JUDGE_URL=... bash run_pipeline.sh).
+# These are the settings of the reported results.
+
+endpoints:
+  # Qwen3.5-122B-A10B: chains s1 and s3, and every LLM call of stages 2-5
+  judge:
+    model: Qwen3.5-122B-A10B
+    base_url: ${JUDGE_URL:-http://127.0.0.1:18097/v1}
+    api_key_env: JUDGE_API_KEY
+  # gpt-oss-120b: chain s2
+  gptoss:
+    model: openai/gpt-oss-120b
+    base_url: ${GPTOSS_URL:-http://127.0.0.1:18098/v1}
+    api_key_env: GPTOSS_API_KEY
+  # the Layer-2 paraphrase generator (stage 4)
+  generator:
+    model: RyanFoxW/btprop-rl-w26-qwen3-8b
+    revision: ef25aa40b0d461e1ca9ae07afa4b032e5abb1b4f
+    base_url: ${GEN_URL:-http://127.0.0.1:18081/v1}
+    api_key_env: GEN_API_KEY
+
+# the task of each evaluation set: factcheck, or prediction for forecasts
+tasks:
+  factchd: factcheck
+  hover: factcheck
+  ifqa: factcheck
+  factcheckgpt: factcheck
+  futurex: prediction
+  truthfulqa: factcheck
+  ragtruth_marco: factcheck
+  ragtruth: grounded            # judged against the given context (search.default_backends: context_full)
+  ragtruth_eval: grounded       # stratified 900-item balanced RAGTruth OOD benchmark (300 QA + 300 Summary + 300 Data2txt)
+  longbench_v2_mcq: mcq         # every option verified on its own; the answer is the option with the highest p_true (eval/mcq_eval.py)
+  longbench_v2_mcq_overflow: mcq   # longbench_v2_mcq on the 175 questions the MIT chunk-retrieval baseline reports on (data/README.md)
+
+llm:
+  timeout: 600                 # seconds per request
+  # a thinking call whose budget runs out is retried at think_escalate_tokens,
+  # then once with thinking off at think_off_tokens (reccon/think.py)
+  think_escalate_tokens: 24576
+  think_off_tokens: 4096
+  format_retries: 2            # retries of a reply that does not parse (reccon/format_retry.py)
+  # OpenRouter routing for qwen/ models (ignored by local servers)
+  openrouter_quantizations: [fp8, bf16]
+  openrouter_ignore: [DeepInfra]
+  openrouter_order: []         # providers to try first, e.g. [AkashML]
+
+search:                        # the search tool of the chains, the verifier and Layer 2
+  # wiki: BM25 over the wiki-2026 index (url below). For a set that gives each
+  # statement a context (reccon/context_search.py):
+  #   context_all   BM25 over every context of the set
+  #   context_own   BM25 over the statement's own context
+  #   context_full  no search: the statement's own context is given whole
+  # Each set has its default below. SEARCH_BACKEND overrides it for every stage,
+  # e.g. SEARCH_BACKEND=context_own bash run_pipeline.sh ragtruth RUN (the RAG setting).
+  # A set with contexts never searches Wikipedia (reccon/config.py stops it).
+  backend: ${SEARCH_BACKEND:-}
+  default_backends:            # set -> backend, or {chains: stage 1, verify: stages 2-5}; any other set: wiki
+    ragtruth: context_full
+    ragtruth_eval: context_full
+    longbench_v2_mcq_overflow: {chains: context_full, verify: context_own}
+    longbench_v2_mcq: {chains: context_full, verify: context_own}   # agents read the document (first and last tokens, full_context_tokens), the audit searches all of it
+  max_paragraph_chars: 12000   # context backends: a passage is a paragraph; only a longer one is split (not cut)
+  line_window_chars: 1500      # a page with no blank line: passages are windows of consecutive lines this long (0 = one per line, the runs before 2026-10-13)
+  context_result_chars: 30000  # safety cap on one context tool result
+  full_context_chars: 110000   # context_full: a longer context keeps its head and tail halves (LongBench's middle truncation), so prompt + answer fit the serving window
+  longbench_contexts: ${LONGBENCH_CONTEXTS:-data/longbench_v2_source.json}
+  url: ${BM25_URL:-http://127.0.0.1:8000}
+  timeout: 20
+  retry_sleeps: [2, 4, 8, 16, 32, 60]   # a BM25 restart takes 30-60 s
+  topk_min: 1
+  topk_max: 5
+  result_chars: 4000           # a tool result is cut to this length
+
+# spread of the three chains' estimates above which a statement is divergent
+spread: 0.25
+
+chains:                        # stage 1
+  variants:                    # chain -> endpoint, request seed, tool-call transport
+    s1: {endpoint: judge, seed: 1, transport: stream}
+    s2: {endpoint: gptoss, seed: 2, transport: nonstream}
+    s3: {endpoint: judge, seed: 3, transport: stream}
+  max_tool_calls: 4
+  full_context_timeout: 3600   # context_full: seconds per request (a 225k-token LongBench v2 prompt can take ~30 min under load)
+  full_context_tokens: {judge: 225000, gptoss: 94000}   # context_full: document token budget per endpoint (window - answer - prompt); longer documents keep their first and last halves (LongBench v2's truncation)
+  full_context_tokenizers: {judge: Qwen/Qwen3.5-122B-A10B-FP8, gptoss: openai/gpt-oss-120b}
+  max_tokens: 32768
+  max_retries: 5
+  redo_passes: 2               # failed chains are run again up to this many times; a statement
+                               # with a chain that still failed is left out of stages 2-5 and eval
+  max_workers: 48
+  sample: 0                    # run a random sample of this size (0 = the whole set)
+  sample_seed: 42
+
+claims:                        # stage 2
+  max_tokens: 8192
+  trunc_chars: 80000           # a longer reasoning keeps its first and last 40000 characters (a chain concludes at the end); 20000, head only, before 2026-10-14 cut the end off 5-11% of the paper's chains
+  max_retries: 5
+  max_workers: 128
+
+verify:                        # stage 3
+  gate: spread+contradiction   # spread: divergent statements only; +contradiction: also those below the spread with a contradiction
+  spread_only_tasks: [prediction, mcq]   # tasks audited on divergent statements only: a forecast's own facts cannot be checked before the event, and a long multiple-choice option almost always has one fact the verifier leaves unsettled or misjudges, which halved correct options the chains agreed on (LongBench v2 q1-100: 56.0 vs 63.0 divergent-only)
+  max_crux: 3
+  max_r_facts: 5                # crux questions about R's own atomic facts (factcheck)
+  max_questions: 12
+  r_candidates: [factcheck, prediction, grounded, qa, mcq]   # tasks whose crux is R's own facts and whose questions carry R's answer (every set)
+  max_tool_calls: 8
+  max_tokens: 32768
+  format_retries: 3            # final-answer requests after the searches
+  re_asks: 2                   # a question without a parsed answer is asked again
+  timeout: 3600
+  max_retries: 5
+  max_workers: 64
+  question_workers: 8
+  verify_workers: 4
+
+layer2:                        # stage 4
+  n_paraphrases: 3
+  gen_budgets: [16384, 30720]  # the generator's token budget, raised once when it runs out
+  gen_temperature: 0.6
+  retrieval_topk: 4
+  evidence_chars: 6000
+  judge_max_tokens: 8192
+  rewrite_max_tokens: 8192
+  seed: 42
+  timeout: 900
+  transport_retries: 3
+  max_retries: 4
+  max_workers: 64
+  question_workers: 4
+  statement_workers: 4
+  max_inflight: 100
+
+judge:                         # stage 5
+  closing_chars: 0             # the chain's closing rationale is shown whole (a number > 0 would cut it)
+  max_tokens: 16384
+  max_retries: 3
+  max_workers: 96
+
+eval:
+  mix: 0.05                    # weight of the R score on contradiction-only statements (calibrated from 0.5 -> 0.05)
+  r_source: r_facts            # the R score: r_facts (R's weakest own fact) or r_judge (the judge scores R itself)
+
+baselines:
+  direct_ask:                  # the judge model without tools
+    seeds: [11, 12]
+    max_tokens: 16384
+    format_retries: 2
+    max_retries: 5
+    max_workers: 32
+  usc:                         # universal self-consistency on the divergent statements
+    max_tokens: 16384
+    max_retries: 3
+    max_workers: 64

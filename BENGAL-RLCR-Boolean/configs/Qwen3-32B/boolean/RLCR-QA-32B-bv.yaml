@@ -1,0 +1,64 @@
+# RLCR-QA 32B (Qwen3-32B on Blue Vela 8x H100/H200)
+#
+# Same v3-qa dataset and pure Brier + Format objective as RLCR-QA-8B-v2.
+# 8 GPUs x per_device 1 x grad_accum 60 = 480 completions/step.
+# Entrypoint: rl_runner_boolean.py
+
+model_name_or_path: Qwen/Qwen3-32B
+run_name: "RLCR-QA-32B"
+output_dir: outputs/RLCR-QA-32B
+model_revision: main
+torch_dtype: bfloat16
+attn_implementation: sdpa
+
+dataset_name: data/v3-qa/hf_files
+dataset_train_split: train
+dataset_test_split: validation
+num_processes: 1
+
+bf16: true
+beta: 0.01
+eval_strategy: "no"
+eval_steps: 50
+eval_on_start: false
+format_pattern: "think_analysis_belief"
+gradient_accumulation_steps: 60
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-06
+log_level: info
+logging_steps: 4
+logging_strategy: steps
+lr_scheduler_type: constant_with_warmup
+max_prompt_length: 2560
+max_completion_length: 1024
+max_steps: 48
+num_generations: 8
+num_iterations: 1
+num_train_epochs: 1
+overwrite_output_dir: false
+per_device_eval_batch_size: 4
+per_device_train_batch_size: 1
+push_to_hub: false
+report_to:
+- none
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+reward_weights: [0.5,1.0,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
+save_strategy: "steps"
+save_steps: 4
+save_total_limit: null
+scale_rewards: false
+seed: 45
+sys_prompt_name: "belief_analysis"
+task_spec: "gen"
+temperature: 0.9
+use_vllm: true
+vllm_device: auto
+vllm_cudagraph_capture_sizes: [1, 2, 4, 8]
+vllm_enforce_eager: true
+vllm_gpu_memory_utilization: 0.19
+vllm_mode: colocate
+vllm_tensor_parallel_size: 8
+warmup_ratio: 0.05
+wandb_project: RLCR-boolean
