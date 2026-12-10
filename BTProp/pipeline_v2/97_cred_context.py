@@ -38,9 +38,9 @@ _spec = importlib.util.spec_from_file_location(
 j5 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(j5)
 
-IFQA_CHAINS = "/data1/songyang/bengal-runs/e1_native/run/ifqa"
-IFQA_JUDGED = "/data1/songyang/bengal-runs/e1e2e3/run/ifqa"
-TOKENIZER = "/data1/songyang/bengal-runs/RLCR-D"
+IFQA_CHAINS = "runs/e1_native/run/ifqa"
+IFQA_JUDGED = "runs/e1e2e3/run/ifqa"
+TOKENIZER = "models/RLCR-D"
 TARGET_P99 = 3584
 VS = ("s1", "s2", "s3")
 

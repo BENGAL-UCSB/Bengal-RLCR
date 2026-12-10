@@ -41,7 +41,7 @@ _e.loader.exec_module(ev)
 CHAINS = ctx.IFQA_CHAINS
 JUDGED = ctx.IFQA_JUDGED
 VS = ctx.VS
-OUT_DIR = "/data1/songyang/bengal-runs/cred_pool"
+OUT_DIR = "runs/cred_pool"
 SCORES_DEFAULT = os.path.join(OUT_DIR, "ifqa_cred_scores.jsonl")
 REPORT_DEFAULT = os.path.join(OUT_DIR, "report_cred.json")
 B = 10000

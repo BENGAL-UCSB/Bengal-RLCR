@@ -8,8 +8,10 @@ This repository contains the ReCCon fact verification pipeline and the RLCR trai
 | RLCR training | [`BENGAL-RLCR-Boolean/`](BENGAL-RLCR-Boolean/) | Trains the Stage 1 chain, Stage 3 answer, and Stage 5 credibility models. |
 | Matched IFQA analysis | [`BTProp/pipeline_v2/111_ifqa_same_cohort_report.py`](BTProp/pipeline_v2/111_ifqa_same_cohort_report.py) | Recomputes archived all native and full 32B results on the same statements. |
 | Audit result | [`reports/raw_json/ifqa_full32_same_cohort_20261208.json`](reports/raw_json/ifqa_full32_same_cohort_20261208.json) | Metrics, input checksums, cohort fingerprint, and paired uncertainty interval. |
+| Model inference | [`submission/te3/v3.0/INFERENCE.md`](submission/te3/v3.0/INFERENCE.md) | Runs an untrained base or a trained Stage 1, Stage 3, or Stage 5 model on frozen inputs. |
+| Weight manifest | [`submission/te3/v3.0/weights_manifest.json`](submission/te3/v3.0/weights_manifest.json) | Pins separately hosted model files and checksums. |
 
-The matched analysis is an **offline replay of archived model outputs**. It does not perform model inference. A [replay container recipe](submission/te3/v3.0/Dockerfile.replay) is included for auditing this result. See the component READMEs for training and pipeline execution. Model weights, large evaluation outputs, and an end-to-end inference image are separate submission artifacts; the GitHub code alone is not a complete LANL model submission.
+The matched analysis is an **offline replay of archived model outputs**. A separate [inference container recipe](submission/te3/v3.0/Dockerfile.inference) invokes model weights for one probability interface at a time. Model weights, large evaluation outputs, and a validated full ReCCon inference image are separate submission artifacts; the GitHub code alone is not a complete LANL model submission.
 
 ## Verification
 

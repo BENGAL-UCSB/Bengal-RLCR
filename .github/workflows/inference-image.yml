@@ -1,0 +1,37 @@
+name: Check model inference image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .dockerignore
+      - .github/workflows/inference-image.yml
+      - BTProp/**
+      - BENGAL-RLCR-Boolean/eval/**
+      - BENGAL-RLCR-Boolean/system_prompts.py
+      - BENGAL-RLCR-Boolean/system_prompts_boolean.py
+      - BENGAL-RLCR-Boolean/reward_fns_boolean.py
+      - submission/te3/v3.0/Dockerfile.inference
+      - submission/te3/v3.0/inference_entrypoint.py
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h .
+      - name: Build Linux image
+        run: docker build --platform linux/amd64 -f submission/te3/v3.0/Dockerfile.inference -t bengal-inference .
+      - name: Check architecture, user, and entry point
+        run: |
+          test "$(docker image inspect -f '{{.Architecture}}' bengal-inference)" = amd64
+          test "$(docker image inspect -f '{{.Config.User}}' bengal-inference)" = 1001:1001
+          docker run --rm --platform linux/amd64 bengal-inference --help >/dev/null

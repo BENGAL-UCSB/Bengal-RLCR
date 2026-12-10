@@ -13,7 +13,9 @@ Supports evaluating:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -128,6 +130,7 @@ def score_stage5_and_write_judge(
     add_rules: bool = False,
     fallback_judge: str | None = None,
     prompt_budget: int | None = None,
+    batch_size: int = 0,
 ) -> str:
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
@@ -152,24 +155,51 @@ def score_stage5_and_write_judge(
         _, ids, _ = pack_cred_problem(tokenizer, prob, prompt_budget)
         prompts.append({"prompt_token_ids": ids})
 
-    outs = []
-    if prompts:
-        llm = LLM(model=cred_model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_util)
-        outs = llm.generate(prompts, sampling_params=SamplingParams(n=1, temperature=0, max_tokens=max_tokens))
-    texts = [o.outputs[0].text for o in outs]
-    spontaneous_ok = sum(1 for t in texts if extract_belief(t) is not None)
-
-    need_idx = [i for i, t in enumerate(texts) if extract_belief(t) is None]
-    if need_idx:
-        suffix_ids = tokenizer.encode(BELIEF_AT_END_INSTRUCTION, add_special_tokens=False)
-        rec_prompts = [
-            {"prompt_token_ids": prompts[i]["prompt_token_ids"]
-             + list(outs[i].outputs[0].token_ids) + suffix_ids}
-            for i in need_idx
-        ]
-        rec_outs = llm.generate(rec_prompts, sampling_params=SamplingParams(n=1, temperature=0, max_tokens=24))
-        for idx, ro in zip(need_idx, rec_outs):
-            texts[idx] += f"<belief>{ro.outputs[0].text}</belief>"
+    texts = []
+    spontaneous_ok = 0
+    llm = None
+    size = batch_size or max(1, len(prompts))
+    for start in range(0, len(prompts), size):
+        batch = prompts[start:start + size]
+        cache_path = None
+        if batch_size:
+            identity = json.dumps((os.path.realpath(cred_model), max_tokens, prompt_budget,
+                                   strip_estimate, add_rules, batch), sort_keys=True)
+            digest = hashlib.sha256(identity.encode()).hexdigest()[:16]
+            cache_path = os.path.join(run_dir, ds, f"cred_batch_{start}_{digest}.json")
+        if cache_path and os.path.isfile(cache_path):
+            saved = cred97.io.load(cache_path)
+            if len(saved) != len(batch):
+                raise ValueError(f"Incomplete Stage 5 cache: {cache_path}")
+            batch_texts = [item["text"] for item in saved]
+            spontaneous_ok += sum(bool(item["spontaneous"]) for item in saved)
+            texts.extend(batch_texts)
+            continue
+        if llm is None:
+            llm = LLM(model=cred_model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_util)
+        outs = llm.generate(batch, sampling_params=SamplingParams(n=1, temperature=0, max_tokens=max_tokens))
+        if len(outs) != len(batch):
+            raise RuntimeError("Missing Stage 5 completions")
+        batch_texts = [out.outputs[0].text for out in outs]
+        spontaneous = [extract_belief(value) is not None for value in batch_texts]
+        spontaneous_ok += sum(spontaneous)
+        need_idx = [i for i, ok in enumerate(spontaneous) if not ok]
+        if need_idx:
+            suffix_ids = tokenizer.encode(BELIEF_AT_END_INSTRUCTION, add_special_tokens=False)
+            rec_prompts = [
+                {"prompt_token_ids": batch[i]["prompt_token_ids"]
+                 + list(outs[i].outputs[0].token_ids) + suffix_ids}
+                for i in need_idx
+            ]
+            rec_outs = llm.generate(rec_prompts, sampling_params=SamplingParams(n=1, temperature=0, max_tokens=24))
+            if len(rec_outs) != len(need_idx):
+                raise RuntimeError("Missing Stage 5 recovery completions")
+            for idx, ro in zip(need_idx, rec_outs, strict=True):
+                batch_texts[idx] += f"<belief>{ro.outputs[0].text}</belief>"
+        if cache_path:
+            cred97.io.atomic_dump([{"text": value, "spontaneous": ok}
+                                   for value, ok in zip(batch_texts, spontaneous, strict=True)], cache_path)
+        texts.extend(batch_texts)
 
     native = cred97.io.load(fallback_judge) if fallback_judge else {}
     judged_out: dict[str, dict] = {}
@@ -259,6 +289,7 @@ def main() -> None:
     ap.add_argument("--gpu-util", type=float, default=0.80)
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--prompt-budget", type=int)
+    ap.add_argument("--batch-size", type=int, default=0, help="Resumable Stage 5 completions per batch")
     ap.add_argument("--strip-estimate", action="store_true")
     ap.add_argument("--add-rules", action="store_true")
     ap.add_argument("--fallback-judge", help="Original judge JSON for the same chain records (single dataset)")
@@ -266,6 +297,8 @@ def main() -> None:
     ap.add_argument("--bootstrap", type=int, default=10000)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    if args.batch_size < 0:
+        ap.error("--batch-size must be nonnegative")
     if args.fallback_judge and len(args.ds) != 1:
         ap.error("--fallback-judge requires a single dataset")
     if args.paired_report and not args.fallback_judge:
@@ -285,6 +318,7 @@ def main() -> None:
             add_rules=args.add_rules,
             fallback_judge=args.fallback_judge,
             prompt_budget=args.prompt_budget,
+            batch_size=args.batch_size,
         )
         if args.paired_report:
             io.atomic_dump(paired_spread_report(os.path.join(args.run, d), args.fallback_judge, path), args.paired_report)

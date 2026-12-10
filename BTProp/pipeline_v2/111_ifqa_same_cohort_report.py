@@ -122,6 +122,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--native", required=True, type=Path)
     parser.add_argument("--full32", required=True, type=Path)
+    parser.add_argument("--base-cred-judge", type=Path,
+                        help="Untrained Qwen3-32B judge on the same Full-32B chains and QA verification")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     native, native_hashes = load_scores(args.native, "judge.json")
@@ -154,6 +156,34 @@ def main() -> None:
                                        - result["settings"]["all_native"]["final"]["AUROC_percent"]}
         for name, scores in (("full32_s034", full34), ("full32_s038", full38))
     }
+    if args.base_cred_judge is not None:
+        base, base_hashes = load_scores(args.full32, args.base_cred_judge)
+        if set(base) != set(full34):
+            raise ValueError("Base credibility control has a different evaluated statement set")
+        if any(base[key]["gold"] != full34[key]["gold"] for key in keys):
+            raise ValueError("Base credibility control has a gold mismatch")
+        name = "full32_base_cred"
+        result["inputs_sha256"][name] = base_hashes
+        result["settings"][name] = {
+            "final": metrics(base, keys, "final"),
+            "chain_mean": metrics(base, keys, "chain_mean"),
+            "spread_count": sum(base[key]["spread"] for key in keys),
+            "judged_count": sum(base[key]["judged"] for key in keys),
+        }
+        result["paired_vs_native"][name] = {
+            "Brier_delta_x100": result["settings"][name]["final"]["Brier_x100"]
+                                 - result["settings"]["all_native"]["final"]["Brier_x100"],
+            "Brier_root_bootstrap_ci95": paired_brier_ci(native, base, keys),
+            "AUROC_delta_points": result["settings"][name]["final"]["AUROC_percent"]
+                                  - result["settings"]["all_native"]["final"]["AUROC_percent"],
+        }
+        result["paired_vs_s034"] = {
+            "base_cred_Brier_delta_x100": result["settings"][name]["final"]["Brier_x100"]
+                                          - result["settings"]["full32_s034"]["final"]["Brier_x100"],
+            "base_cred_Brier_root_bootstrap_ci95": paired_brier_ci(full34, base, keys),
+            "base_cred_AUROC_delta_points": result["settings"][name]["final"]["AUROC_percent"]
+                                             - result["settings"]["full32_s034"]["final"]["AUROC_percent"],
+        }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({"cohort": result["cohort"], "settings": result["settings"],

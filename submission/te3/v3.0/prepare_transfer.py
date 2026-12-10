@@ -8,7 +8,7 @@ import shutil
 import tarfile
 from pathlib import Path
 
-from fetch_inputs import FILES, REVISION, sha256
+from fetch_inputs import FILES, sha256
 
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -51,14 +51,13 @@ def main() -> None:
 
     model_dir.joinpath("README.md").write_text(
         "# Hosted model sources\n\n"
-        "Repository: https://huggingface.co/Alexps9yyy/rlcr4reccon\n\n"
-        f"Revision: `{REVISION}`\n\n"
-        "Stage 1: `models/RLCR-JOINT-32B-opt`\n\n"
-        "Stage 3: `models/RLCR-QA-32B-opt`\n\n"
-        "Stage 5: `models/RLCR-CRED-32B-opt-s034`\n\n"
-        "These custom weights are hosted separately; no weight bytes are in this folder. "
-        "Each subdirectory is approximately 65.5 GB. Coordinate weight transfer with T&E.\n"
+        "The adjacent `weights_manifest.json` identifies the base and trained Stage 1, "
+        "Stage 3, and Stage 5 files, their exact revisions, sizes, and SHA-256 values. "
+        "The model weights are hosted separately; no weight bytes are in this folder. "
+        "Coordinate weight transfer with T&E.\n"
     )
+    shutil.copy2(REPOSITORY / "submission/te3/v3.0/weights_manifest.json",
+                 model_dir / "weights_manifest.json")
 
     archive_path = data_dir / "ifqa_replay_inputs_v3.0.tar.gz"
     with archive_path.open("wb") as output:
@@ -79,12 +78,13 @@ def main() -> None:
         "Their individual SHA-256 values are recorded in the Results audit JSON.\n"
     )
 
-    shutil.copy2(REPOSITORY / "submission/te3/v3.0/REPORT.md",
-                 result_dir / "BENGAL_Evaluation_3_Technical_Report.md")
+    for suffix in ("md", "docx", "pdf"):
+        shutil.copy2(REPOSITORY / f"submission/te3/v3.0/REPORT.{suffix}",
+                     result_dir / f"BENGAL_Evaluation_3_Technical_Report.{suffix}")
     shutil.copy2(audit_path, result_dir / audit_path.name)
     result_dir.joinpath("README.md").write_text(
         "# Evaluation 3 results\n\n"
-        "The technical report contains the five requested sections. "
+        "The technical report contains the five requested sections in Markdown, Word, and PDF. "
         "`ifqa_full32_same_cohort_20261208.json` contains the expected replay result, "
         "input SHA-256 values, and matched-cohort fingerprint. "
         "The container writes `/output/ifqa_full32_same_cohort.json`.\n"

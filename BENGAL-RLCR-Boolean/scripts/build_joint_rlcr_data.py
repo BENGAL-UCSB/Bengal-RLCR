@@ -148,11 +148,11 @@ def make_row(stmt: str, gold: bool, ds_name: str, evidence: str, spread: bool) -
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cred-pool", default="/data1/songyang/bengal-runs/cred_pool")
-    ap.add_argument("--ifqa-run", default="/data1/songyang/bengal-runs/e1_native/run/ifqa")
+    ap.add_argument("--cred-pool", default="data/BTProp/cred_pool")
+    ap.add_argument("--ifqa-run", default="data/BTProp/e1_native/run/ifqa")
     ap.add_argument("--v3-cred", default="data/BTProp/built/v3-cred/hf_files")
     ap.add_argument("--v2-qa", default="data/BTProp/built/v2-qa/hf_files")
-    ap.add_argument("--out-dir", default="/data1/songyang/bengal-runs/cred_pool/joint_rlcr")
+    ap.add_argument("--out-dir", default="data/BTProp/cred_pool/joint_rlcr")
     ap.add_argument("--bm25-url", default=BM25_URL)
     ap.add_argument("--empty-ev-prob", type=float, default=0.10, help="Fraction of v2-joint-ctx train rows with empty evidence")
     args = ap.parse_args()

@@ -1,0 +1,37 @@
+# Stage 1, Stage 3, or Stage 5 inference with locally mounted weights.
+FROM vllm/vllm-openai:v0.9.1
+
+RUN python3 -m pip install --no-cache-dir \
+      "transformers==4.51.3" "pyarrow==19.0.1" "scikit-learn==1.6.1" \
+      "scipy==1.15.2" "pyyaml==6.0.2" "requests==2.32.3" "tqdm==4.67.1" \
+      "openai==1.68.2" \
+    && (getent group 1001 >/dev/null || groupadd -g 1001 bengal) \
+    && (getent passwd 1001 >/dev/null || useradd -u 1001 -g 1001 -m bengal) \
+    && mkdir -p /app /output && chown 1001:1001 /output
+
+WORKDIR /app
+COPY BTProp/reccon /app/BTProp/reccon
+COPY BTProp/src /app/BTProp/src
+COPY BTProp/stages /app/BTProp/stages
+COPY BTProp/eval /app/BTProp/eval
+COPY BTProp/configs/reccon.yaml /app/BTProp/configs/reccon.yaml
+COPY BTProp/pipeline_v2/99_joint_chains.py /app/BTProp/pipeline_v2/99_joint_chains.py
+COPY BTProp/pipeline_v2/100_refresh_cred_and_eval.py /app/BTProp/pipeline_v2/100_refresh_cred_and_eval.py
+COPY BTProp/pipeline_v2/101_e2e_reccon_eval.py /app/BTProp/pipeline_v2/101_e2e_reccon_eval.py
+COPY BTProp/pipeline_v2/97_cred_context.py /app/BTProp/pipeline_v2/97_cred_context.py
+COPY BENGAL-RLCR-Boolean/system_prompts.py /app/BENGAL-RLCR-Boolean/system_prompts.py
+COPY BENGAL-RLCR-Boolean/system_prompts_boolean.py /app/BENGAL-RLCR-Boolean/system_prompts_boolean.py
+COPY BENGAL-RLCR-Boolean/reward_fns_boolean.py /app/BENGAL-RLCR-Boolean/reward_fns_boolean.py
+COPY BENGAL-RLCR-Boolean/eval /app/BENGAL-RLCR-Boolean/eval
+COPY submission/te3/v3.0/inference_entrypoint.py /app/submission/te3/v3.0/inference_entrypoint.py
+
+RUN python3 -m compileall -q /app/BTProp /app/BENGAL-RLCR-Boolean /app/submission \
+    && python3 /app/BTProp/pipeline_v2/99_joint_chains.py --help >/dev/null \
+    && python3 /app/BTProp/pipeline_v2/100_refresh_cred_and_eval.py --help >/dev/null \
+    && python3 /app/BTProp/pipeline_v2/101_e2e_reccon_eval.py --help >/dev/null \
+    && chown -R 1001:1001 /app
+
+USER 1001:1001
+ENV INPUT_ROOT=/output/input RUN_ROOT=/output/run RESULT_FILE=/output/model_results.json \
+    INFER_STAGE=stage1 TP=2 GPU_UTIL=0.80 BOOTSTRAP=10000
+ENTRYPOINT ["python3", "/app/submission/te3/v3.0/inference_entrypoint.py"]

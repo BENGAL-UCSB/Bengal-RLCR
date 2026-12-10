@@ -16,8 +16,8 @@ rows plus at most one non-spread judged row per three spread rows.
 
 Usage:
     python data/creation_scripts/btprop_cred.py \\
-        --jsonl /data1/songyang/bengal-runs/cred_pool/hover_cred.jsonl \\
-               /data1/songyang/bengal-runs/cred_pool/factchd_cred.jsonl
+        --jsonl data/BTProp/cred_pool/hover_cred.jsonl \\
+               data/BTProp/cred_pool/factchd_cred.jsonl
 """
 from __future__ import annotations
 
