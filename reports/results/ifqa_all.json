@@ -291,43 +291,74 @@
   "metrics_scale": "AUROC and accuracy 0-100; Brier multiplied by 100",
   "small_cohort_confirmations": [
     {
+      "all_stages_auroc_percent": 85.24,
       "all_stages_brier_x100": 16.27,
+      "all_stages_delta_ci95_x100": [
+        -1.69,
+        14.43
+      ],
       "cohort": "historical_preview_48",
+      "native_auroc_percent": 93.58,
       "native_brier_x100": 9.99,
       "selection": "Stage 3 setting; paired interval crosses zero",
+      "source_sha256": "41237bccbc6e115ad0283e42471edf1e2e53450e5c856eab0849970bac3f5ca8",
+      "stage1_auroc_percent": 86.28,
       "stage1_brier_x100": 16.5,
+      "stage1_delta_ci95_x100": [
+        -0.23,
+        13.59
+      ],
+      "stage3_auroc_percent": 95.66,
       "stage3_brier_x100": 8.86,
-      "stage5_brier_x100": 9.85
+      "stage3_delta_ci95_x100": [
+        -2.71,
+        0.19
+      ],
+      "stage5_auroc_percent": 95.49,
+      "stage5_brier_x100": 9.85,
+      "stage5_delta_ci95_x100": [
+        -2.08,
+        1.97
+      ]
     },
     {
+      "candidate_stage5_auroc_percent": 89.56,
       "candidate_stage5_brier_x100": 13.19,
       "cohort": "independent_96_a",
       "delta_ci95_x100": [
         -1.5,
         2.83
       ],
+      "native_auroc_percent": 90.36,
       "native_brier_x100": 12.62,
-      "selection": "native"
+      "selection": "native",
+      "source_sha256": "af820c0e9d71c25e2c50a882f8d875eab19d0446fa3607891bb3bb21036a5baf"
     },
     {
+      "candidate_stage5_auroc_percent": 90.86,
       "candidate_stage5_brier_x100": 12.29,
       "cohort": "independent_96_b",
       "delta_ci95_x100": [
         -1.59,
         3.67
       ],
+      "native_auroc_percent": 92.19,
       "native_brier_x100": 11.32,
-      "selection": "native"
+      "selection": "native",
+      "source_sha256": "7bb808c0e6698afbdac2d6049c9185997629bb0be9f72196b4a91e5d5dfc8e51"
     },
     {
+      "candidate_stage5_auroc_percent": 95.66,
       "candidate_stage5_brier_x100": 7.44,
       "cohort": "independent_48",
       "delta_ci95_x100": [
         -0.88,
         3.63
       ],
+      "native_auroc_percent": 96.01,
       "native_brier_x100": 6.46,
-      "selection": "native"
+      "selection": "native",
+      "source_sha256": "d3daa0246a46d3dd11d8514457d4fbf6cad70c3843536c2385aab2f2df916eed"
     }
   ],
   "source_historical_report_sha256": "c5a93024e162ce5af47e890a5ffa45ada0dd9cc30d4053ddf68d744b4ce71c10",

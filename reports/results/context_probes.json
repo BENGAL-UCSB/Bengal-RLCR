@@ -1,0 +1,113 @@
+{
+  "probes": [
+    {
+      "area": "IFQA",
+      "budgets_tokens": [
+        4096,
+        16384
+      ],
+      "max_prompt_tokens": 2168,
+      "n_inputs": 143,
+      "name": "native_stage3_prompt_budget",
+      "result": "inputs, candidate scores, and final scores unchanged",
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87"
+    },
+    {
+      "area": "OOD",
+      "brier_delta_x100": -22.99,
+      "ci95_x100": [
+        -35.26,
+        -11.53
+      ],
+      "n_rows": 24,
+      "name": "geopolitical_evidence_recovery",
+      "result": "longer prompt retained selected missing citations; all rows parsed",
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87"
+    },
+    {
+      "area": "OOD",
+      "base_front_correct": 4,
+      "base_tail_correct": 3,
+      "n_pairs": 4,
+      "name": "long_position_probe",
+      "result": "position diagnostic only",
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87",
+      "trained_front_correct": 3,
+      "trained_tail_correct": 2
+    },
+    {
+      "area": "OOD",
+      "long_budget_citation_retained": [
+        24,
+        24
+      ],
+      "name": "long_evidence_visibility",
+      "result": "visibility change, not accuracy",
+      "short_budget_citation_retained": [
+        0,
+        24
+      ],
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87",
+      "stage1_groups": 24,
+      "stage3_groups": 24
+    },
+    {
+      "area": "OOD",
+      "long_brier_x100": 37.945,
+      "long_minus_short_ci95_x100": [
+        -1.184,
+        1.768
+      ],
+      "n_rows": 474,
+      "name": "ordinary_stage3_development_budget",
+      "short_brier_x100": 37.671,
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87"
+    },
+    {
+      "area": "OOD",
+      "ci95_x100": [
+        -8.58,
+        0.76
+      ],
+      "common_pair_long_minus_short_brier_x100": -3.16,
+      "long_brier_x100": 10.02,
+      "n_pairs": 24,
+      "name": "geopolitical_short_vs_long_training",
+      "short_brier_x100": 13.54,
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87"
+    },
+    {
+      "area": "OOD",
+      "name": "original_development_prompt_change",
+      "source_sha256": "cf3b5623fbb3394d9170bc51bba15e058806ad78bfdbf1983113eb29b3bf0f87",
+      "stage1_changed_groups": [
+        0,
+        78
+      ],
+      "stage3_changed_groups": [
+        1,
+        474
+      ],
+      "stage5_changed_groups": [
+        0,
+        21
+      ]
+    },
+    {
+      "area": "LongBench-QA",
+      "further_token_clipping_questions": 1,
+      "name": "document_clipping_exposure",
+      "note": "affected-document count is not a count of claims whose supporting evidence was removed",
+      "questions_over_character_threshold": [
+        20,
+        125
+      ],
+      "source_sha256": "57e3c773d81a15c653d3ab3dc4e9cf36631190f32699303806b10d6576cc1838",
+      "statements_in_affected_documents": [
+        132,
+        696
+      ]
+    }
+  ],
+  "scope": "Mechanism and context-budget probes; not final ReCCon training comparisons"
+}

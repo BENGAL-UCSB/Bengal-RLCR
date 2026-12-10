@@ -1,6 +1,6 @@
 # IFQA, OOD, and LongBench results
 
-This index covers the completed, archived result families in these three evaluation areas. It includes improvements, regressions, small pilots, and incomplete coverage. The linked JSON files contain the full aggregate metrics for each listed setting. Training progress snapshots and repeated evaluations of the same output are not counted as new experiments.
+This index covers the completed, archived result families in these three evaluation areas. It includes improvements, regressions, small pilots, and incomplete coverage. The linked JSON files preserve every listed setting and the metrics available in its source; some older summary tables report fewer metrics than the newer audits. Training progress snapshots and repeated evaluations of the same output are not counted as new experiments.
 
 **Read each cohort separately.** Brier is lower when better. The IFQA, six-domain OOD, and LongBench-QA tables use Brier ×100 and AUROC in percent. The later small OOD matrix and standalone Boolean classifier use 0–1 metrics. A comparison is paired only where the source report explicitly gives a common cohort. Aggregate JSON files outside the matched IFQA replay do not contain per-claim outputs and cannot regenerate model inference.
 
@@ -98,6 +98,8 @@ The [GeopoliticalQA archive](results/geopoliticalqa_all.json) includes the earli
 | Historical test, retrieved | 1.504 | 2.465 | 2.934 | +0.468 [−0.537, +1.841] |
 
 The JSON also gives each arm's AUROC, parse coverage, pair ordering, comparisons against base, and separate numeric-cloze/original-question results. The cited test point estimate favors mixed training, while retrieved evidence favors base; all displayed intervals cross zero. This is Stage 3 candidate scoring, not final ReCCon. A separate 24-row evidence-recovery probe showed a Brier ×100 difference of −22.99 [−35.26, −11.53] when a longer prompt retained citations. That conditional probe is not an overall training result.
+
+The [context-probe catalog](results/context_probes.json) records the other completed prompt-budget and evidence-position observations across IFQA, external evidence tasks, and LongBench-QA. In the historical IFQA slice, extending the Stage 3 budget changed no inputs or scores because all 143 prompts fit the shorter budget. In a separate ordinary development set, longer Stage 3 training had a Brier change of +0.274 with a 95% interval of [−1.184, +1.768]. These are mechanism checks; they should not be combined with the final-system cohorts above.
 
 ## LongBench-QA
 
