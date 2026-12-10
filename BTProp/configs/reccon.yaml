@@ -36,6 +36,8 @@ tasks:
   ragtruth_eval: grounded       # stratified 900-item balanced RAGTruth OOD benchmark (300 QA + 300 Summary + 300 Data2txt)
   longbench_v2_mcq: mcq         # every option verified on its own; the answer is the option with the highest p_true (eval/mcq_eval.py)
   longbench_v2_mcq_overflow: mcq   # longbench_v2_mcq on the 175 questions the MIT chunk-retrieval baseline reports on (data/README.md)
+  longbench_qa_sentences_full: grounded
+  longbench_qa_sentences_pilot: grounded
 
 llm:
   timeout: 600                 # seconds per request
@@ -64,6 +66,8 @@ search:                        # the search tool of the chains, the verifier and
     ragtruth_eval: context_full
     longbench_v2_mcq_overflow: {chains: context_full, verify: context_own}
     longbench_v2_mcq: {chains: context_full, verify: context_own}   # agents read the document (first and last tokens, full_context_tokens), the audit searches all of it
+    longbench_qa_sentences_full: context_own
+    longbench_qa_sentences_pilot: context_own
   max_paragraph_chars: 12000   # context backends: a passage is a paragraph; only a longer one is split (not cut)
   line_window_chars: 1500      # a page with no blank line: passages are windows of consecutive lines this long (0 = one per line, the runs before 2026-10-13)
   context_result_chars: 30000  # safety cap on one context tool result

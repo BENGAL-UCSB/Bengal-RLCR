@@ -11,7 +11,7 @@ from pathlib import Path
 from fetch_inputs import FILES, sha256
 
 
-REPOSITORY = Path(__file__).resolve().parents[3]
+REPOSITORY = Path(__file__).resolve().parents[1]
 VERSION = "v3.0"
 INPUT_NAMES = sorted([*FILES, "full32/layer2.json"])
 
@@ -64,7 +64,7 @@ def main() -> None:
         "The model weights are hosted separately; no weight bytes are in this folder. "
         "Coordinate weight transfer with T&E.\n"
     )
-    shutil.copy2(REPOSITORY / "submission/te3/v3.0/weights_manifest.json",
+    shutil.copy2(REPOSITORY / "delivery/weights_manifest.json",
                  model_dir / "weights_manifest.json")
 
     archive_path = data_dir / "ifqa_replay_inputs_v3.0.tar.gz"

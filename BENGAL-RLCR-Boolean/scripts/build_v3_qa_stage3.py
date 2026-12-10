@@ -75,7 +75,7 @@ def main() -> None:
     ap.add_argument("--v2-qa", default="data/BTProp/built/v2-qa/hf_files")
     ap.add_argument("--v1-joint", default="data/BTProp/cred_pool/joint_rlcr/v1-joint-ctx/hf_files")
     ap.add_argument("--cred-pool", default="data/BTProp/cred_pool")
-    ap.add_argument("--out-dir", default="data/BTProp/cred_pool/v3-qa/hf_files")
+    ap.add_argument("--out-dir", default="data/v3-qa/hf_files")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)

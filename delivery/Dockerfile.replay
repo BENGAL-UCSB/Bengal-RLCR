@@ -5,8 +5,8 @@ WORKDIR /app
 COPY BTProp/reccon /app/reccon
 COPY BTProp/pipeline_v2/111_ifqa_same_cohort_report.py /app/pipeline_v2/111_ifqa_same_cohort_report.py
 COPY reports/raw_json/ifqa_full32_same_cohort_20261208.json /app/expected.json
-COPY submission/te3/v3.0/replay_entrypoint.py /app/replay_entrypoint.py
-COPY submission/te3/v3.0/fetch_inputs.py /app/fetch_inputs.py
+COPY delivery/replay_entrypoint.py /app/replay_entrypoint.py
+COPY delivery/fetch_inputs.py /app/fetch_inputs.py
 
 RUN mkdir -p /output && chown -R 1001:1001 /app /output
 USER 1001:1001

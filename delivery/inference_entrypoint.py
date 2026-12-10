@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 
-APP = Path(__file__).resolve().parents[3]
+APP = Path(__file__).resolve().parents[1]
 OUTPUT = Path("/output").resolve()
 PIPELINE = APP / "BTProp/pipeline_v2"
 
@@ -82,12 +82,22 @@ def main() -> int:
     common = ["--tp", str(tp), "--gpu-util", str(gpu_util)]
 
     if stage == "stage1":
-        parquet = required(source / "ifqa_joint.parquet")
+        named_input = os.environ.get("STAGE1_INPUT")
+        candidates = ([under_output(named_input)] if named_input else
+                      [source / "stage1.jsonl", source / f"{ds}_joint.jsonl",
+                       source / f"{ds}_joint.parquet"])
+        input_file = next((path for path in candidates if path.is_file()), None)
+        if input_file is None:
+            raise ValueError(f"Stage 1 input missing; tried {', '.join(map(str, candidates))}")
+        required(input_file)
+        input_flag = "--parquet" if input_file.suffix == ".parquet" else "--inputs"
         command = [sys.executable, str(PIPELINE / "99_joint_chains.py"),
-                   "--model", str(model), "--parquet", str(parquet),
+                   "--model", str(model), input_flag, str(input_file),
                    "--out-dir", str(target / ds), "--prompt-mode", "tabc",
                    "--temperature", "0.7", "--max-tokens", "2048",
                    "--resume", "--batch-size", "16", *common]
+        if input_file.suffix == ".jsonl":
+            command.append("--embed-context")
         fallback = source / "native" / "chains.json"
         if fallback.exists():
             command.extend(["--fallback-chains", str(required(fallback))])
@@ -100,7 +110,7 @@ def main() -> int:
                    *common]
     else:
         prepare_run(source, target, ds, dry_run=args.dry_run)
-        result = under_output(os.environ.get("RESULT_FILE", "/output/model_results.json"))
+        result = under_output(os.environ.get("RESULT_DIR", "/output/results"))
         bootstrap = int(os.environ.get("BOOTSTRAP", "10000"))
         if bootstrap < 0:
             raise ValueError("BOOTSTRAP must be nonnegative")

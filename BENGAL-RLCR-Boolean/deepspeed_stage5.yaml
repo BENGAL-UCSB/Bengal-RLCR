@@ -1,7 +1,7 @@
 compute_environment: LOCAL_MACHINE
 debug: false
 deepspeed_config:
-  # MUST match gradient_accumulation_steps in RLCR-CRED-v5-opt-h200.yaml.
+  # MUST match gradient_accumulation_steps in configs/stage5.yaml.
   # 1 x 4 x 24 = 96 completions/step (12 unique prompts x 8 generations).
   gradient_accumulation_steps: 24
   gradient_clipping: 1.0

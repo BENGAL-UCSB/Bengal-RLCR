@@ -1,6 +1,6 @@
 # ReCCon code release note
 
-This public Evaluation 3 snapshot contains pipeline source and configuration, not the input datasets, retrieval index, model weights, or archived per-statement outputs. Provision those artifacts separately before using the commands below. The default `configs/reccon.yaml` is newer than the historical all-native setup in the Evaluation 3 report; use the pinned archived outputs and `pipeline_v2/111_ifqa_same_cohort_report.py` to verify that report. The replay container is documented at `../submission/te3/v3.0/README.md`.
+This public Evaluation 3 snapshot contains pipeline source and configuration, not the input datasets, retrieval index, model weights, or archived per-statement outputs. Provision those artifacts separately before using the commands below. The default `configs/reccon.yaml` is newer than the historical all-native setup in the Evaluation 3 report; use the pinned archived outputs and `pipeline_v2/111_ifqa_same_cohort_report.py` to verify that report. The [RLCR evaluation guide](../docs/EVALUATION.md) covers IFQA, OOD, and LongBench with trained Stage 1/3/5 models. The replay container is documented at `../delivery/README.md`.
 
 # ReCCon
 

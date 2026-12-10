@@ -1,16 +1,17 @@
-# Joint RLCR 32B (Qwen3-32B on Blue Vela 8x H100/H200)
+# Stage 3: candidate-answer truthfulness (Qwen3-32B, eight GPUs)
 #
-# 8 GPUs x per_device 1 x grad_accum 60 = 480 completions/step (divisible by num_generations 8).
-# Entrypoint: rl_runner.py
+# Same v3-qa dataset and pure Brier + Format objective as RLCR-QA-8B-v2.
+# 8 GPUs x per_device 1 x grad_accum 60 = 480 completions/step.
+# Entrypoint: rl_runner_boolean.py
 
 model_name_or_path: Qwen/Qwen3-32B
-run_name: "RLCR-JOINT-32B"
-output_dir: outputs/RLCR-JOINT-32B
+run_name: "stage3"
+output_dir: outputs/stage3
 model_revision: main
 torch_dtype: bfloat16
 attn_implementation: sdpa
 
-dataset_name: data/v2-joint-ctx/hf_files
+dataset_name: data/v3-qa/hf_files
 dataset_train_split: train
 dataset_test_split: validation
 num_processes: 1
@@ -20,7 +21,7 @@ beta: 0.01
 eval_strategy: "no"
 eval_steps: 50
 eval_on_start: false
-format_pattern: "tabc"
+format_pattern: "think_analysis_belief"
 gradient_accumulation_steps: 60
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
@@ -30,7 +31,7 @@ log_level: info
 logging_steps: 4
 logging_strategy: steps
 lr_scheduler_type: constant_with_warmup
-max_prompt_length: 3072
+max_prompt_length: 2560
 max_completion_length: 1024
 max_steps: 48
 num_generations: 8
@@ -42,14 +43,14 @@ per_device_train_batch_size: 1
 push_to_hub: false
 report_to:
 - none
-reward_funcs: ["format","accuracy","brier","mean_confidence","confidence_one_or_zero"]
-reward_weights: [0.5,0.35,0.65,0.000001,0.000001]
+reward_funcs: ["format","brier","derived_accuracy","mean_belief","belief_parse_rate","belief_extreme_rate","within_prompt_belief_std","between_prompt_belief_std","belief_bin_00_20","belief_bin_20_40","belief_bin_40_60","belief_bin_60_80","belief_bin_80_100"]
+reward_weights: [0.5,1.0,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001,0.000001]
 save_strategy: "steps"
 save_steps: 4
 save_total_limit: null
 scale_rewards: false
 seed: 45
-sys_prompt_name: "tabc_long"
+sys_prompt_name: "belief_analysis"
 task_spec: "gen"
 temperature: 0.9
 use_vllm: true

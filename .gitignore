@@ -25,5 +25,8 @@ BTProp/runs/
 BENGAL-RLCR-Boolean/outputs/
 BENGAL-RLCR-Boolean/runs/
 BENGAL-RLCR-Boolean/data/BTProp/built/
+BENGAL-RLCR-Boolean/data/BTProp/cred_pool/
+BENGAL-RLCR-Boolean/data/**/hf_files/
+BENGAL-RLCR-Boolean/data/ifqa-joint-ctx/
 submission/te3/drive/
-submission/te3/v3.0/REPORT.*
+delivery/REPORT.*

@@ -23,15 +23,15 @@ COPY BENGAL-RLCR-Boolean/system_prompts.py /app/BENGAL-RLCR-Boolean/system_promp
 COPY BENGAL-RLCR-Boolean/system_prompts_boolean.py /app/BENGAL-RLCR-Boolean/system_prompts_boolean.py
 COPY BENGAL-RLCR-Boolean/reward_fns_boolean.py /app/BENGAL-RLCR-Boolean/reward_fns_boolean.py
 COPY BENGAL-RLCR-Boolean/eval /app/BENGAL-RLCR-Boolean/eval
-COPY submission/te3/v3.0/inference_entrypoint.py /app/submission/te3/v3.0/inference_entrypoint.py
+COPY delivery/inference_entrypoint.py /app/delivery/inference_entrypoint.py
 
-RUN python3 -m compileall -q /app/BTProp /app/BENGAL-RLCR-Boolean /app/submission \
+RUN python3 -m compileall -q /app/BTProp /app/BENGAL-RLCR-Boolean /app/delivery \
     && python3 /app/BTProp/pipeline_v2/99_joint_chains.py --help >/dev/null \
     && python3 /app/BTProp/pipeline_v2/100_refresh_cred_and_eval.py --help >/dev/null \
     && python3 /app/BTProp/pipeline_v2/101_e2e_reccon_eval.py --help >/dev/null \
     && chown -R 1001:1001 /app
 
 USER 1001:1001
-ENV INPUT_ROOT=/output/input RUN_ROOT=/output/run RESULT_FILE=/output/model_results.json \
+ENV INPUT_ROOT=/output/input RUN_ROOT=/output/run RESULT_DIR=/output/results \
     INFER_STAGE=stage1 TP=2 GPU_UTIL=0.80 BOOTSTRAP=10000
-ENTRYPOINT ["python3", "/app/submission/te3/v3.0/inference_entrypoint.py"]
+ENTRYPOINT ["python3", "/app/delivery/inference_entrypoint.py"]

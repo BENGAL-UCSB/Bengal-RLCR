@@ -6,23 +6,23 @@
 
 **Technical report:** [Overleaf source](https://github.com/alexps9/Bengal-3nd-Eval/tree/evaluation3-overleaf) (export the submission PDF from that project)
 
-**Complete result catalog:** [IFQA, OOD, and LongBench](../../../reports/RESULTS_INDEX.md)
+**Complete result catalog:** [IFQA, OOD, and LongBench](../reports/RESULTS_INDEX.md)
 
 ## What this repository delivers
 
-- [ReCCon pipeline](../../../BTProp/) and [Stage 1/3/5 training code](../../../BENGAL-RLCR-Boolean/).
-- [Matched IFQA replay code](../../../BTProp/pipeline_v2/111_ifqa_same_cohort_report.py) and [audit JSON](../../../reports/raw_json/ifqa_full32_same_cohort_20261208.json). The audit aligns 1,262 complete claims with identical gold labels and records every input SHA-256. The selected three-stage setting has Brier ×100 of 9.855 versus 10.381 for all native; its paired 95% interval crosses zero.
-- A [CPU replay image](Dockerfile.replay) for verifying the archived result, plus a [real model inference entry point](INFERENCE.md) for Stage 1, Stage 3, or Stage 5 on frozen inputs. The latter accepts an untrained base or a trained model through `MODEL_PATH`.
+- [ReCCon pipeline](../BTProp/) and [Stage 1/3/5 training code](../BENGAL-RLCR-Boolean/).
+- [Matched IFQA replay code](../BTProp/pipeline_v2/111_ifqa_same_cohort_report.py) and [audit JSON](../reports/raw_json/ifqa_full32_same_cohort_20261208.json). The audit aligns 1,262 complete claims with identical gold labels and records every input SHA-256. The selected three-stage setting has Brier ×100 of 9.855 versus 10.381 for all native; its paired 95% interval crosses zero.
+- A [CPU replay image](Dockerfile.replay) for verifying the archived result, a [component inference entry point](INFERENCE.md), and a [full ReCCon integration guide](../docs/EVALUATION.md) for new IFQA, OOD, and LongBench runs.
 - A [weight manifest](weights_manifest.json) with pinned sources and per-file checksums. The large weight files and archived generation files are separate artifacts.
 
-The CPU replay verifies saved model outputs; it does not generate them. The model inference entry point runs one probability interface at a time. It does not run retrieval or Layer 2, so the repository does not yet provide a validated full ReCCon inference image. The untrained 32B control has a runnable interface, but no new GPU result is claimed here.
+The CPU replay verifies saved model outputs; it does not generate them. The component image runs one probability interface at a time. The integrated runner invokes retrieval and Layer 2 through the external ReCCon services, but has not been validated on the target GPU environment. The untrained base control has a runnable interface; no new GPU result is claimed here.
 
 ## Reproduce the reported IFQA result
 
 Download the frozen inputs and verify them against the committed audit:
 
 ```bash
-python3 submission/te3/v3.0/fetch_inputs.py \
+python3 delivery/fetch_inputs.py \
   --out /path/to/input \
   --manifest reports/raw_json/ifqa_full32_same_cohort_20261208.json
 python3 BTProp/pipeline_v2/111_ifqa_same_cohort_report.py \
@@ -30,7 +30,7 @@ python3 BTProp/pipeline_v2/111_ifqa_same_cohort_report.py \
   --out /path/to/ifqa_result.json
 ```
 
-The output should match the committed audit JSON. The replay uses Python 3.11 standard-library modules and needs no GPU. The [replay container](Dockerfile.replay) runs as UID 1001 on `linux/amd64`, writes under `/output`, and can download the pinned inputs with `DOWNLOAD_INPUTS=1`. Allow at least 2 GiB RAM and 500 MB writable storage; the measured CPU replay took about eight seconds after the inputs were present. The [replay workflow](../../../.github/workflows/replay-image.yml) checks the container build and run.
+The output should match the committed audit JSON. The replay uses Python 3.11 standard-library modules and needs no GPU. The [replay container](Dockerfile.replay) runs as UID 1001 on `linux/amd64`, writes under `/output`, and can download the pinned inputs with `DOWNLOAD_INPUTS=1`. Allow at least 2 GiB RAM and 500 MB writable storage; the measured CPU replay took about eight seconds after the inputs were present. The [replay workflow](../.github/workflows/replay-image.yml) checks the container build and run.
 
 ## Transfer status
 

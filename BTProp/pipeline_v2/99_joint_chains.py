@@ -1,7 +1,7 @@
 """Stage 1 drop-in replacement using a trained RLCR-Joint model.
 
-For every statement in a dataset (`hover`, `factchd`, `ifqa`, etc.):
-  - Retrieves or reads cached BM25 Wikipedia evidence (`[title] text`, capped at 6000 chars).
+For every statement in a frozen input file (`ifqa`, OOD, or LongBench):
+  - Reads evidence supplied in JSONL or Parquet. Retrieval is done before this step.
   - Samples 3 chains (`s1`, `s2`, `s3`) at `temperature=0.7` with distinct seeds (`41`, `42`, `43`)
     using the `tabc_long` system prompt and `JOINT_TASK_TEMPLATE_EVIDENCE` user prompt.
   - Parses `<think>`, `<answer>True|False</answer>`, `<analysis>`, and `<confidence>q</confidence>`.
@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 from collections import Counter
 import os
 import re
 import sys
+from pathlib import Path
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 _BOOL_ROOT = os.path.join(_REPO_ROOT, "BENGAL-RLCR-Boolean")
@@ -95,10 +97,33 @@ def chain_with_fallback(chain, original):
     return {**chain, "score_source": "missing"}
 
 
+def load_inputs(path):
+    if path.suffix == ".jsonl":
+        with path.open() as handle:
+            rows = [json.loads(line) for line in handle if line.strip()]
+    elif path.suffix == ".parquet":
+        import pyarrow.parquet as pq
+        rows = pq.read_table(path).to_pylist()
+    else:
+        raise ValueError("Stage 1 inputs must be JSONL or Parquet")
+    if not rows:
+        raise ValueError("Stage 1 input file is empty")
+    for index, row in enumerate(rows):
+        if not isinstance(row.get("statement"), str) or not row["statement"].strip():
+            raise ValueError(f"row {index}: statement must be nonempty text")
+        if not isinstance(row.get("root_gold"), bool):
+            raise ValueError(f"row {index}: root_gold must be a JSON boolean")
+        if "evidence" not in row or not isinstance(row["evidence"], str):
+            raise ValueError(f"row {index}: evidence must be text")
+    return rows
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--model", required=True, help="Path to trained RLCR-Joint checkpoint")
-    ap.add_argument("--parquet", required=True, help="Parquet with columns: statement, root_gold, evidence")
+    ap.add_argument("--model", required=True, help="Path to trained Stage 1 model")
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--inputs", help="JSONL or Parquet with statement, root_gold and evidence")
+    source.add_argument("--parquet", help="Legacy alias for --inputs")
     ap.add_argument("--out-dir", required=True, help="Output directory (<run>/<ds>) for statements.json & chains.json")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--max-tokens", type=int, default=2048)
@@ -106,19 +131,19 @@ def main() -> None:
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--gpu-util", type=float, default=0.80)
     ap.add_argument("--fallback-chains", help="Native chains.json for the same statements and chain slots")
-    ap.add_argument("--embed-context", action="store_true", help="Preserve the exact retrieved context for downstream stages")
+    ap.add_argument("--embed-context", action="store_true", help="Preserve supplied context/context_id for downstream stages")
     ap.add_argument("--resume", action="store_true", help="Resume completed batches in this output directory")
     ap.add_argument("--batch-size", type=int, default=0, help="Checkpoint after each generation batch")
     args = ap.parse_args()
     if args.batch_size < 0:
         ap.error("--batch-size must be nonnegative")
 
-    import pyarrow.parquet as pq
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
     os.makedirs(args.out_dir, exist_ok=True)
-    rows = pq.read_table(args.parquet).to_pylist()
+    input_path = os.path.abspath(args.inputs or args.parquet)
+    rows = load_inputs(Path(input_path))
     # Deduplicate by statement preserving order
     seen = set()
     uniq_rows = []
@@ -142,7 +167,9 @@ def main() -> None:
     statements = [{"statement": r["statement"].strip(), "gold": bool(r["root_gold"])} for r in uniq_rows]
     if args.embed_context:
         for statement, row in zip(statements, uniq_rows, strict=True):
-            statement["context"] = row.get("evidence") or ""
+            for field in ("context", "context_id"):
+                if field in row:
+                    statement[field] = row[field]
     io.atomic_dump(statements, os.path.join(args.out_dir, "statements.json"))
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
@@ -188,9 +215,10 @@ def main() -> None:
     if args.resume:
         manifest = os.path.join(args.out_dir, "joint_generation_manifest.json")
         inputs = vars(args).copy()
+        inputs.pop("inputs" if args.parquet else "parquet")
         inputs["model"] = os.path.realpath(args.model)
-        with open(args.parquet, "rb") as handle:
-            inputs["parquet_sha256"] = hashlib.sha256(handle.read()).hexdigest()
+        with open(input_path, "rb") as handle:
+            inputs["parquet_sha256" if args.parquet else "inputs_sha256"] = hashlib.sha256(handle.read()).hexdigest()
         if os.path.exists(manifest) and io.load(manifest) != inputs:
             raise ValueError(f"Joint run configuration has changed: {manifest}")
         if not os.path.exists(manifest) and os.path.exists(out_path):

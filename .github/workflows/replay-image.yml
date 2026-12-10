@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build linux amd64 image
-        run: docker build --platform linux/amd64 -f submission/te3/v3.0/Dockerfile.replay -t bengal-rlcr-replay:3.0 .
+        run: docker build --platform linux/amd64 -f delivery/Dockerfile.replay -t bengal-rlcr-replay:3.0 .
       - name: Check image architecture and user
         run: |
           test "$(docker image inspect -f '{{.Architecture}}' bengal-rlcr-replay:3.0)" = amd64
