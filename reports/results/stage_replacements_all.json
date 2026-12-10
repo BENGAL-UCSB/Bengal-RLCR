@@ -1,0 +1,536 @@
+{
+  "scope": "Archived IFQA and OOD stress slices; not natural dataset distributions",
+  "stage_results": {
+    "stage1": {
+      "datasets": {
+        "factcheckgpt_95": {
+          "candidate_auroc_percent": 54.6,
+          "candidate_brier_x100": 31.27,
+          "delta_ci95_x100": [
+            -5.3,
+            6.09
+          ],
+          "native_auroc_percent": 48.49,
+          "native_brier_x100": 30.92,
+          "total_slots": 285,
+          "valid_slots": 153
+        },
+        "ifqa_48": {
+          "candidate_auroc_percent": 95.83,
+          "candidate_brier_x100": 7.43,
+          "delta_ci95_x100": [
+            -4.14,
+            6.21
+          ],
+          "native_auroc_percent": 96.01,
+          "native_brier_x100": 6.46,
+          "total_slots": 144,
+          "valid_slots": 82
+        },
+        "ragtruth_169": {
+          "candidate_auroc_percent": 59.21,
+          "candidate_brier_x100": 34.36,
+          "delta_ci95_x100": [
+            9.63,
+            21.05
+          ],
+          "native_auroc_percent": 75.99,
+          "native_brier_x100": 19.2,
+          "total_slots": 507,
+          "valid_slots": 281
+        }
+      },
+      "source": "archived complete downstream summary"
+    },
+    "stage3": {
+      "datasets": {
+        "factcheckgpt_ctx": {
+          "gptoss": {
+            "auroc": 0.48944193061840124,
+            "brier": 0.30846461069308867,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "coverage": {
+              "changed": 6,
+              "parsed": 87,
+              "requests": 87
+            },
+            "n": 95,
+            "spread": 95
+          },
+          "native": {
+            "auroc": 0.48491704374057315,
+            "brier": 0.30921152941959307,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "n": 95,
+            "spread": 95
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.004524886877828055,
+                  0.01809954751131222
+                ],
+                "delta": 0.004524886877828055
+              },
+              "brier_ci95": [
+                -0.002131111993928495,
+                0.00022147207178392194
+              ],
+              "brier_delta": -0.0007469187265043849
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  -0.00904977375565611,
+                  0.023378582202111614
+                ],
+                "delta": 0.006033182503770739
+              },
+              "brier_ci95": [
+                -0.0058052589570198624,
+                0.004272691864301723
+              ],
+              "brier_delta": -0.0008127407152519069
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.012066365007541479,
+                  0.00904977375565611
+                ],
+                "delta": -0.0015082956259426848
+              },
+              "brier_ci95": [
+                -0.004821890094316352,
+                0.0050231952010006825
+              ],
+              "brier_delta": 6.582198874752199e-05
+            }
+          },
+          "qwen": {
+            "auroc": 0.48340874811463047,
+            "brier": 0.30927735140834056,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "coverage": {
+              "changed": 18,
+              "parsed": 87,
+              "requests": 87
+            },
+            "n": 95,
+            "spread": 95
+          }
+        },
+        "ifqa": {
+          "gptoss": {
+            "auroc": 0.9600694444444444,
+            "brier": 0.06500039573666354,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "coverage": {
+              "changed": 5,
+              "parsed": 17,
+              "requests": 17
+            },
+            "n": 48,
+            "spread": 24
+          },
+          "native": {
+            "auroc": 0.9600694444444444,
+            "brier": 0.06458759046910266,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "n": 48,
+            "spread": 24
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "delta": 0.0
+              },
+              "brier_ci95": [
+                -0.0007286327091384949,
+                0.002123050217508473
+              ],
+              "brier_delta": 0.0004128052675608707
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "delta": 0.0
+              },
+              "brier_ci95": [
+                -0.000880918716783238,
+                0.002022343215781438
+              ],
+              "brier_delta": 0.00031062817318425326
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "delta": 0.0
+              },
+              "brier_ci95": [
+                0.0,
+                0.0003065312831298523
+              ],
+              "brier_delta": 0.00010217709437661744
+            }
+          },
+          "qwen": {
+            "auroc": 0.9600694444444444,
+            "brier": 0.06468976756347927,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "coverage": {
+              "changed": 8,
+              "parsed": 17,
+              "requests": 17
+            },
+            "n": 48,
+            "spread": 24
+          }
+        },
+        "ragtruth_eval": {
+          "gptoss": {
+            "auroc": 0.7596303199751476,
+            "brier": 0.19199404588623684,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "coverage": {
+              "changed": 9,
+              "parsed": 122,
+              "requests": 122
+            },
+            "n": 169,
+            "spread": 169
+          },
+          "native": {
+            "auroc": 0.7599409754582168,
+            "brier": 0.19196399341181816,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "n": 169,
+            "spread": 169
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.0031065548306927616,
+                  0.0024852438645542093
+                ],
+                "delta": -0.00031065548306927616
+              },
+              "brier_ci95": [
+                -0.0006487945534933075,
+                0.0006528340737887876
+              ],
+              "brier_delta": 3.005247441871953e-05
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  -0.02764833799316558,
+                  0.01584731283007143
+                ],
+                "delta": -0.007455731593662628
+              },
+              "brier_ci95": [
+                -0.007162507005064866,
+                0.016765699434722604
+              ],
+              "brier_delta": 0.004890952472692383
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.016620068344206276,
+                  0.02734156570363465
+                ],
+                "delta": 0.007145076110593352
+              },
+              "brier_ci95": [
+                -0.016657146210747358,
+                0.0072039797690469495
+              ],
+              "brier_delta": -0.0048608999982736635
+            }
+          },
+          "qwen": {
+            "auroc": 0.7670860515688102,
+            "brier": 0.18710309341354442,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "coverage": {
+              "changed": 43,
+              "parsed": 122,
+              "requests": 122
+            },
+            "n": 169,
+            "spread": 169
+          }
+        }
+      },
+      "source_sha256": "ebe0c3015465c3e5589b7f58e11ff8fb1860d2ddc36b744a3016ee9b7782cc81"
+    },
+    "stage5": {
+      "datasets": {
+        "factcheckgpt_ctx": {
+          "gptoss": {
+            "auroc": 0.4638009049773755,
+            "brier": 0.3206924494918534,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "coverage": {
+              "changed": 270,
+              "parsed": 285,
+              "requests": 285
+            },
+            "n": 95,
+            "spread": 95
+          },
+          "native": {
+            "auroc": 0.48491704374057315,
+            "brier": 0.30921152941959307,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "n": 95,
+            "spread": 95
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.1319947209653092,
+                  0.08824472096530915
+                ],
+                "delta": -0.021116138763197588
+              },
+              "brier_ci95": [
+                -0.026735756844185127,
+                0.04886592242446232
+              ],
+              "brier_delta": 0.011480920072260328
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  -0.15649509803921569,
+                  0.039602187028657566
+                ],
+                "delta": -0.05429864253393665
+              },
+              "brier_ci95": [
+                -0.027988458625329747,
+                0.047148828374496216
+              ],
+              "brier_delta": 0.010031481176221463
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.055071644042232276,
+                  0.12445324283559568
+                ],
+                "delta": 0.033182503770739065
+              },
+              "brier_ci95": [
+                -0.026773667555347633,
+                0.02829229796042699
+              ],
+              "brier_delta": 0.0014494388960388624
+            }
+          },
+          "qwen": {
+            "auroc": 0.5180995475113122,
+            "brier": 0.3106609683156319,
+            "chain_mean_auroc": 0.5120663650075414,
+            "chain_mean_brier": 0.282446432748538,
+            "coverage": {
+              "changed": 261,
+              "parsed": 285,
+              "requests": 285
+            },
+            "n": 95,
+            "spread": 95
+          }
+        },
+        "ifqa": {
+          "gptoss": {
+            "auroc": 0.9218749999999999,
+            "brier": 0.11026001883298236,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "coverage": {
+              "changed": 58,
+              "parsed": 72,
+              "requests": 72
+            },
+            "n": 48,
+            "spread": 24
+          },
+          "native": {
+            "auroc": 0.9600694444444444,
+            "brier": 0.06458759046910266,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "n": 48,
+            "spread": 24
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.10069444444444445,
+                  0.005208333333333333
+                ],
+                "delta": -0.03819444444444445
+              },
+              "brier_ci95": [
+                0.013758316478524778,
+                0.08852016274121256
+              ],
+              "brier_delta": 0.04567242836387971
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  -0.09722222222222222,
+                  0.015625
+                ],
+                "delta": -0.03298611111111111
+              },
+              "brier_ci95": [
+                -4.836331874119876e-05,
+                0.08881490018434689
+              ],
+              "brier_delta": 0.04017633613741223
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.034722222222222224,
+                  0.015625
+                ],
+                "delta": -0.005208333333333333
+              },
+              "brier_ci95": [
+                -0.01949220940314033,
+                0.041288050718624784
+              ],
+              "brier_delta": 0.005496092226467477
+            }
+          },
+          "qwen": {
+            "auroc": 0.9548611111111112,
+            "brier": 0.07008368269557014,
+            "chain_mean_auroc": 0.8975694444444444,
+            "chain_mean_brier": 0.1269810185185185,
+            "coverage": {
+              "changed": 64,
+              "parsed": 72,
+              "requests": 72
+            },
+            "n": 48,
+            "spread": 24
+          }
+        },
+        "ragtruth_eval": {
+          "gptoss": {
+            "auroc": 0.6773066169617894,
+            "brier": 0.3224531120973354,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "coverage": {
+              "changed": 445,
+              "parsed": 507,
+              "requests": 507
+            },
+            "n": 169,
+            "spread": 169
+          },
+          "native": {
+            "auroc": 0.7599409754582168,
+            "brier": 0.19196399341181816,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "n": 169,
+            "spread": 169
+          },
+          "paired": {
+            "gptoss_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.16007882882882882,
+                  -0.004114243553898737
+                ],
+                "delta": -0.08263435849642746
+              },
+              "brier_ci95": [
+                0.08262368493517465,
+                0.17975193320399768
+              ],
+              "brier_delta": 0.13048911868551727
+            },
+            "gptoss_vs_qwen": {
+              "auroc": {
+                "ci95": [
+                  -0.13716022056539298,
+                  0.037981515998757355
+                ],
+                "delta": -0.04900590245417832
+              },
+              "brier_ci95": [
+                0.06378457994699219,
+                0.1737889311612224
+              ],
+              "brier_delta": 0.11795329598172428
+            },
+            "qwen_vs_native": {
+              "auroc": {
+                "ci95": [
+                  -0.10011455420938178,
+                  0.03263824168996572
+                ],
+                "delta": -0.03362845604224914
+              },
+              "brier_ci95": [
+                -0.01680829937760041,
+                0.042621741935536535
+              ],
+              "brier_delta": 0.012535822703792976
+            }
+          },
+          "qwen": {
+            "auroc": 0.7263125194159678,
+            "brier": 0.20449981611561108,
+            "chain_mean_auroc": 0.6629388008698355,
+            "chain_mean_brier": 0.25365595003287306,
+            "coverage": {
+              "changed": 472,
+              "parsed": 507,
+              "requests": 507
+            },
+            "n": 169,
+            "spread": 169
+          }
+        }
+      },
+      "source_sha256": "6e3e6ce3ced5c753b7669b327752bcde5ac12969baee306f58c30e50a5ad093d"
+    }
+  }
+}

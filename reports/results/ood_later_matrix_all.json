@@ -1,0 +1,433 @@
+{
+  "complete": true,
+  "datasets": {
+    "longbench_multiple_choice_overflow": {
+      "dense_27b_a": {
+        "stage1": {
+          "arm": "contrast_short",
+          "base": {
+            "accuracy": 0.5,
+            "auroc": 0.38571428571428573,
+            "brier": 0.4894212962962963,
+            "expected_rows": 64,
+            "incomplete_rows": 52,
+            "parse_rate": 0.1875,
+            "parsed_rows": 12,
+            "three_chain": {
+              "all_wrong_rate": 0.5,
+              "any_wrong_rate": 0.5,
+              "n": 12,
+              "pairwise_joint_wrong_rate": 0.5,
+              "verdict_disagreement_rate": 0.0
+            }
+          },
+          "paired": {
+            "base_brier": 0.7801666666666668,
+            "delta_brier": -0.10850000000000015,
+            "n": 5,
+            "selected_brier": 0.6716666666666666
+          },
+          "selected": {
+            "accuracy": 0.3333333333333333,
+            "auroc": 0.3888888888888889,
+            "brier": 0.5599074074074074,
+            "expected_rows": 64,
+            "incomplete_rows": 58,
+            "parse_rate": 0.09375,
+            "parsed_rows": 6,
+            "three_chain": {
+              "all_wrong_rate": 0.5,
+              "any_wrong_rate": 0.6666666666666666,
+              "n": 6,
+              "pairwise_joint_wrong_rate": 0.5555555555555556,
+              "verdict_disagreement_rate": 0.16666666666666666
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.6666666666666666,
+            "auroc": 0.6111111111111112,
+            "brier": 0.32216666666666666,
+            "expected_rows": 64,
+            "incomplete_rows": 49,
+            "parse_rate": 0.234375,
+            "parsed_rows": 15
+          },
+          "paired": {
+            "base_brier": 0.32216666666666666,
+            "delta_brier": 0.0,
+            "n": 15,
+            "selected_brier": 0.32216666666666666
+          },
+          "selected": {
+            "accuracy": 0.6666666666666666,
+            "auroc": 0.6111111111111112,
+            "brier": 0.32216666666666666,
+            "expected_rows": 64,
+            "incomplete_rows": 49,
+            "parse_rate": 0.234375,
+            "parsed_rows": 15
+          }
+        }
+      },
+      "dense_27b_b": {
+        "stage1": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.6,
+            "auroc": 0.74,
+            "brier": 0.3322033333333333,
+            "expected_rows": 64,
+            "incomplete_rows": 54,
+            "parse_rate": 0.15625,
+            "parsed_rows": 10,
+            "three_chain": {
+              "all_wrong_rate": 0.4,
+              "any_wrong_rate": 0.4,
+              "n": 10,
+              "pairwise_joint_wrong_rate": 0.4,
+              "verdict_disagreement_rate": 0.0
+            }
+          },
+          "paired": {
+            "base_brier": 0.3322033333333333,
+            "delta_brier": 0.0,
+            "n": 10,
+            "selected_brier": 0.3322033333333333
+          },
+          "selected": {
+            "accuracy": 0.6,
+            "auroc": 0.74,
+            "brier": 0.3322033333333333,
+            "expected_rows": 64,
+            "incomplete_rows": 54,
+            "parse_rate": 0.15625,
+            "parsed_rows": 10,
+            "three_chain": {
+              "all_wrong_rate": 0.4,
+              "any_wrong_rate": 0.4,
+              "n": 10,
+              "pairwise_joint_wrong_rate": 0.4,
+              "verdict_disagreement_rate": 0.0
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.6666666666666666,
+            "auroc": 1.0,
+            "brier": 0.3309333333333333,
+            "expected_rows": 64,
+            "incomplete_rows": 61,
+            "parse_rate": 0.046875,
+            "parsed_rows": 3
+          },
+          "paired": {
+            "base_brier": 0.3309333333333333,
+            "delta_brier": 0.0,
+            "n": 3,
+            "selected_brier": 0.3309333333333333
+          },
+          "selected": {
+            "accuracy": 0.6666666666666666,
+            "auroc": 1.0,
+            "brier": 0.3309333333333333,
+            "expected_rows": 64,
+            "incomplete_rows": 61,
+            "parse_rate": 0.046875,
+            "parsed_rows": 3
+          }
+        }
+      },
+      "sparse_35b": {
+        "stage1": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.5555555555555556,
+            "auroc": 0.4722222222222222,
+            "brier": 0.4193518518518518,
+            "expected_rows": 64,
+            "incomplete_rows": 55,
+            "parse_rate": 0.140625,
+            "parsed_rows": 9,
+            "three_chain": {
+              "all_wrong_rate": 0.4444444444444444,
+              "any_wrong_rate": 0.4444444444444444,
+              "n": 9,
+              "pairwise_joint_wrong_rate": 0.4444444444444444,
+              "verdict_disagreement_rate": 0.0
+            }
+          },
+          "paired": {
+            "base_brier": 0.4193518518518518,
+            "delta_brier": 0.0,
+            "n": 9,
+            "selected_brier": 0.4193518518518518
+          },
+          "selected": {
+            "accuracy": 0.5555555555555556,
+            "auroc": 0.4722222222222222,
+            "brier": 0.4193518518518518,
+            "expected_rows": 64,
+            "incomplete_rows": 55,
+            "parse_rate": 0.140625,
+            "parsed_rows": 9,
+            "three_chain": {
+              "all_wrong_rate": 0.4444444444444444,
+              "any_wrong_rate": 0.4444444444444444,
+              "n": 9,
+              "pairwise_joint_wrong_rate": 0.4444444444444444,
+              "verdict_disagreement_rate": 0.0
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.5555555555555556,
+            "auroc": 0.5555555555555556,
+            "brier": 0.4125,
+            "expected_rows": 64,
+            "incomplete_rows": 55,
+            "parse_rate": 0.140625,
+            "parsed_rows": 9
+          },
+          "paired": {
+            "base_brier": 0.4125,
+            "delta_brier": 0.0,
+            "n": 9,
+            "selected_brier": 0.4125
+          },
+          "selected": {
+            "accuracy": 0.5555555555555556,
+            "auroc": 0.5555555555555556,
+            "brier": 0.4125,
+            "expected_rows": 64,
+            "incomplete_rows": 55,
+            "parse_rate": 0.140625,
+            "parsed_rows": 9
+          }
+        }
+      }
+    },
+    "ragtruth_eval": {
+      "dense_27b_a": {
+        "stage1": {
+          "arm": "contrast_short",
+          "base": {
+            "accuracy": 1.0,
+            "auroc": 1.0,
+            "brier": 0.013871604938271609,
+            "expected_rows": 64,
+            "incomplete_rows": 55,
+            "parse_rate": 0.140625,
+            "parsed_rows": 9,
+            "three_chain": {
+              "all_wrong_rate": 0.0,
+              "any_wrong_rate": 0.1111111111111111,
+              "n": 9,
+              "pairwise_joint_wrong_rate": 0.0,
+              "verdict_disagreement_rate": 0.1111111111111111
+            }
+          },
+          "paired": {
+            "base_brier": 0.013871604938271609,
+            "delta_brier": 0.10538765432098764,
+            "n": 9,
+            "selected_brier": 0.11925925925925925
+          },
+          "selected": {
+            "accuracy": 0.8571428571428571,
+            "auroc": 0.9216666666666666,
+            "brier": 0.13205904761904763,
+            "expected_rows": 64,
+            "incomplete_rows": 29,
+            "parse_rate": 0.546875,
+            "parsed_rows": 35,
+            "three_chain": {
+              "all_wrong_rate": 0.11428571428571428,
+              "any_wrong_rate": 0.2857142857142857,
+              "n": 35,
+              "pairwise_joint_wrong_rate": 0.12380952380952381,
+              "verdict_disagreement_rate": 0.17142857142857143
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.9230769230769231,
+            "auroc": 0.8333333333333334,
+            "brier": 0.07692307692307693,
+            "expected_rows": 64,
+            "incomplete_rows": 51,
+            "parse_rate": 0.203125,
+            "parsed_rows": 13
+          },
+          "paired": {
+            "base_brier": 0.07692307692307693,
+            "delta_brier": 0.0,
+            "n": 13,
+            "selected_brier": 0.07692307692307693
+          },
+          "selected": {
+            "accuracy": 0.9230769230769231,
+            "auroc": 0.8333333333333334,
+            "brier": 0.07692307692307693,
+            "expected_rows": 64,
+            "incomplete_rows": 51,
+            "parse_rate": 0.203125,
+            "parsed_rows": 13
+          }
+        }
+      },
+      "dense_27b_b": {
+        "stage1": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.8823529411764706,
+            "auroc": 0.9134615384615384,
+            "brier": 0.10522941176470588,
+            "expected_rows": 64,
+            "incomplete_rows": 47,
+            "parse_rate": 0.265625,
+            "parsed_rows": 17,
+            "three_chain": {
+              "all_wrong_rate": 0.11764705882352941,
+              "any_wrong_rate": 0.11764705882352941,
+              "n": 17,
+              "pairwise_joint_wrong_rate": 0.11764705882352941,
+              "verdict_disagreement_rate": 0.0
+            }
+          },
+          "paired": {
+            "base_brier": 0.10522941176470588,
+            "delta_brier": 0.0,
+            "n": 17,
+            "selected_brier": 0.10522941176470588
+          },
+          "selected": {
+            "accuracy": 0.8823529411764706,
+            "auroc": 0.9134615384615384,
+            "brier": 0.10522941176470588,
+            "expected_rows": 64,
+            "incomplete_rows": 47,
+            "parse_rate": 0.265625,
+            "parsed_rows": 17,
+            "three_chain": {
+              "all_wrong_rate": 0.11764705882352941,
+              "any_wrong_rate": 0.11764705882352941,
+              "n": 17,
+              "pairwise_joint_wrong_rate": 0.11764705882352941,
+              "verdict_disagreement_rate": 0.0
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 1.0,
+            "auroc": null,
+            "brier": 0.005000000000000001,
+            "expected_rows": 64,
+            "incomplete_rows": 62,
+            "parse_rate": 0.03125,
+            "parsed_rows": 2
+          },
+          "paired": {
+            "base_brier": 0.005000000000000001,
+            "delta_brier": 0.0,
+            "n": 2,
+            "selected_brier": 0.005000000000000001
+          },
+          "selected": {
+            "accuracy": 1.0,
+            "auroc": null,
+            "brier": 0.005000000000000001,
+            "expected_rows": 64,
+            "incomplete_rows": 62,
+            "parse_rate": 0.03125,
+            "parsed_rows": 2
+          }
+        }
+      },
+      "sparse_35b": {
+        "stage1": {
+          "arm": "base",
+          "base": {
+            "accuracy": 1.0,
+            "auroc": 1.0,
+            "brier": 0.00016363636363636366,
+            "expected_rows": 64,
+            "incomplete_rows": 53,
+            "parse_rate": 0.171875,
+            "parsed_rows": 11,
+            "three_chain": {
+              "all_wrong_rate": 0.0,
+              "any_wrong_rate": 0.0,
+              "n": 11,
+              "pairwise_joint_wrong_rate": 0.0,
+              "verdict_disagreement_rate": 0.0
+            }
+          },
+          "paired": {
+            "base_brier": 0.00016363636363636366,
+            "delta_brier": 0.0,
+            "n": 11,
+            "selected_brier": 0.00016363636363636366
+          },
+          "selected": {
+            "accuracy": 1.0,
+            "auroc": 1.0,
+            "brier": 0.00016363636363636366,
+            "expected_rows": 64,
+            "incomplete_rows": 53,
+            "parse_rate": 0.171875,
+            "parsed_rows": 11,
+            "three_chain": {
+              "all_wrong_rate": 0.0,
+              "any_wrong_rate": 0.0,
+              "n": 11,
+              "pairwise_joint_wrong_rate": 0.0,
+              "verdict_disagreement_rate": 0.0
+            }
+          }
+        },
+        "stage3": {
+          "arm": "base",
+          "base": {
+            "accuracy": 0.9375,
+            "auroc": 0.9365079365079365,
+            "brier": 0.06375,
+            "expected_rows": 64,
+            "incomplete_rows": 48,
+            "parse_rate": 0.25,
+            "parsed_rows": 16
+          },
+          "paired": {
+            "base_brier": 0.06375,
+            "delta_brier": 0.0,
+            "n": 16,
+            "selected_brier": 0.06375
+          },
+          "selected": {
+            "accuracy": 0.9375,
+            "auroc": 0.9365079365079365,
+            "brier": 0.06375,
+            "expected_rows": 64,
+            "incomplete_rows": 48,
+            "parse_rate": 0.25,
+            "parsed_rows": 16
+          }
+        }
+      }
+    }
+  },
+  "missing": [],
+  "scope": "frozen 64-row-per-dataset direct-evidence proxy for Stage 1/3; not full ReCCon",
+  "source_report_sha256": "6303fd3b155ad9eeaa53292ca2232b171b2c6af96906434375d4976c8922ad9d",
+  "units": "metrics use 0-1 scale; expected_rows and parsed_rows are counts"
+}

@@ -1,0 +1,497 @@
+{
+  "additional_ifqa_diagnostics": {
+    "stage1_small_cohort_chain_mean": {
+      "result": {
+        "diagnostic": {
+          "gptoss": {
+            "auroc": 0.9270833333333334,
+            "brier": 0.1131375,
+            "chain_score_source": {
+              "gptoss_rlcr": 82,
+              "native_fallback": 62
+            },
+            "spread": 20
+          },
+          "native": {
+            "auroc": 0.8975694444444444,
+            "brier": 0.1269810185185185,
+            "spread": 24
+          },
+          "paired": {
+            "auroc": {
+              "ci95": [
+                -0.05210503472222222,
+                0.11197916666666667
+              ],
+              "delta": 0.029513888888888888
+            },
+            "brier_ci95": [
+              -0.06883171874999999,
+              0.043203657407407364
+            ],
+            "brier_delta": -0.013843518518518519
+          }
+        },
+        "metric": "chain_mean",
+        "n": 48
+      },
+      "source_sha256": "cf8f14c7279de7b0f89f1d5cc10a8099a793d465e8f3cce3a9566c90d10d5b9b"
+    },
+    "stage5_direction_strata": {
+      "result": {
+        "direction_conflict": {
+          "chain_mean": {
+            "AUROC": 69.50959488272922,
+            "Acc": 65.35211267605634,
+            "Brier": 22.27801564945227,
+            "PR-AUC": 61.550367932959574
+          },
+          "native": {
+            "AUROC": 79.4824578406668,
+            "Acc": 71.26760563380282,
+            "Brier": 19.292315023888516,
+            "PR-AUC": 71.74683291399162
+          },
+          "paired_n": 355,
+          "routed_n": 355,
+          "trained_stage5": {
+            "AUROC": 76.62337662337661,
+            "Acc": 66.19718309859155,
+            "Brier": 22.855572964887276,
+            "PR-AUC": 68.33874151523602
+          }
+        },
+        "same_direction": {
+          "chain_mean": {
+            "AUROC": 73.80952380952381,
+            "Acc": 71.875,
+            "Brier": 22.12326388888889,
+            "PR-AUC": 53.0301934907198
+          },
+          "native": {
+            "AUROC": 73.16017316017316,
+            "Acc": 71.875,
+            "Brier": 22.233966580887927,
+            "PR-AUC": 51.92410261190166
+          },
+          "paired_n": 32,
+          "routed_n": 32,
+          "trained_stage5": {
+            "AUROC": 75.75757575757575,
+            "Acc": 71.875,
+            "Brier": 21.815657206871382,
+            "PR-AUC": 64.34921695951108
+          }
+        }
+      },
+      "source_sha256": "fbd15444cc26f5ad43c01951f804851125a6ae4de58a17f5d79aacb51a91f710"
+    },
+    "stage5_small_cohort_weighting": {
+      "result": {
+        "all": {
+          "auroc": {
+            "ci95": [
+              -0.10069444444444445,
+              0.005208333333333333
+            ],
+            "delta": -0.03819444444444445
+          },
+          "brier_ci95": [
+            0.013758316478524778,
+            0.08852016274121256
+          ],
+          "brier_delta": 0.04567242836387971,
+          "gptoss_auroc": 0.9218749999999999,
+          "gptoss_brier": 0.11026001883298236,
+          "n": 48,
+          "native_auroc": 0.9600694444444444,
+          "native_brier": 0.06458759046910266
+        },
+        "coverage": {
+          "changed": 58,
+          "parsed": 72,
+          "requests": 72
+        },
+        "n": 48,
+        "spread": {
+          "auroc": {
+            "ci95": [
+              -0.3194444444444444,
+              -0.006770833333334281
+            ],
+            "delta": -0.1388888888888889
+          },
+          "brier_ci95": [
+            0.0289782411120696,
+            0.17313343343791723
+          ],
+          "brier_delta": 0.09134485672775942,
+          "gptoss_auroc": 0.8611111111111112,
+          "gptoss_brier": 0.15246505496243026,
+          "n": 24,
+          "native_auroc": 1.0,
+          "native_brier": 0.06112019823467085
+        }
+      },
+      "source_sha256": "d74c12d323e0da1b38306847d82852df9193fc90b92247b5d36aa2a9f0c22dbf"
+    }
+  },
+  "gated_probability_pilot": {
+    "archive_n": [
+      96,
+      64
+    ],
+    "live_n": 16,
+    "native_brier_x100": 17.47,
+    "paired_delta_ci95_x100": [
+      -3.06,
+      1.97
+    ],
+    "scope": "Mechanism and compute study; not trained-model effect",
+    "verdict_only_brier_x100": 16.79
+  },
+  "historical_end_to_end_unmatched_cohorts": [
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 84.47,
+      "final_auroc_percent": 92.62,
+      "final_brier_x100": 11.23,
+      "n": 1262,
+      "setting": "native_chain_mean_only"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 86.13,
+      "final_auroc_percent": 93.72,
+      "final_brier_x100": 10.38,
+      "n": 1262,
+      "setting": "native_all_stages"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 85.58,
+      "final_auroc_percent": 93.41,
+      "final_brier_x100": 10.62,
+      "n": 1262,
+      "setting": "native_stage1_trained_8b_stage3_stage5_earlier"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 85.18,
+      "final_auroc_percent": 93.15,
+      "final_brier_x100": 10.71,
+      "n": 1262,
+      "setting": "native_stage1_trained_8b_stage3_stage5_later_a"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 85.58,
+      "final_auroc_percent": 93.11,
+      "final_brier_x100": 10.7,
+      "n": 1262,
+      "setting": "native_stage1_trained_8b_stage3_stage5_later_b"
+    },
+    {
+      "divergent_n": 408,
+      "final_accuracy_percent": 81.54,
+      "final_auroc_percent": 90.31,
+      "final_brier_x100": 12.91,
+      "n": 1273,
+      "setting": "trained_8b_all_stages_earlier"
+    },
+    {
+      "divergent_n": 249,
+      "final_accuracy_percent": 85.78,
+      "final_auroc_percent": 92.74,
+      "final_brier_x100": 10.77,
+      "n": 1273,
+      "setting": "trained_8b_all_stages_later_a"
+    },
+    {
+      "divergent_n": 249,
+      "final_accuracy_percent": 85.78,
+      "final_auroc_percent": 92.81,
+      "final_brier_x100": 10.74,
+      "n": 1273,
+      "setting": "trained_8b_all_stages_later_b"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 85.1,
+      "final_auroc_percent": 92.97,
+      "final_brier_x100": 11.01,
+      "n": 1262,
+      "setting": "native_stage1_trained_32b_stage3_stage5_a"
+    },
+    {
+      "divergent_n": 387,
+      "final_accuracy_percent": 85.1,
+      "final_auroc_percent": 93.1,
+      "final_brier_x100": null,
+      "n": 1262,
+      "note": "Source table prints one final Brier value for two Stage 5 variants; variant-specific Brier not asserted.",
+      "setting": "native_stage1_trained_32b_stage3_stage5_b"
+    },
+    {
+      "divergent_n": 198,
+      "final_accuracy_percent": 87.43,
+      "final_auroc_percent": 94.09,
+      "final_brier_x100": 9.81,
+      "n": 1273,
+      "setting": "trained_32b_all_stages_a"
+    },
+    {
+      "divergent_n": 198,
+      "final_accuracy_percent": 87.04,
+      "final_auroc_percent": 94.17,
+      "final_brier_x100": 9.93,
+      "n": 1273,
+      "setting": "trained_32b_all_stages_b"
+    },
+    {
+      "divergent_n": 177,
+      "final_accuracy_percent": 88.37,
+      "final_auroc_percent": 94.92,
+      "final_brier_x100": 8.99,
+      "n": 1273,
+      "setting": "trained_32b_stage1_chain_mean_only"
+    }
+  ],
+  "matched_full_system": "See reports/raw_json/ifqa_full32_same_cohort_20261208.json; same 1262 claims, no gold mismatch",
+  "matched_stage1_chain_mean": {
+    "native": {
+      "metrics": {
+        "AUROC": 92.61665059078852,
+        "Acc": 84.46909667194929,
+        "Brier": 11.233969889064975,
+        "PR-AUC": 92.29177618997694
+      },
+      "same_direction_wrong_n": 73,
+      "same_direction_wrong_without_route_n": 64,
+      "spread_n": 387,
+      "wrong_without_route_n": 64
+    },
+    "native_fallback_chains": 1,
+    "paired_n": 1262,
+    "source_sha256": "2e552d5f49fb10f0b5b16ad9dc7ac3f458c6e50230e58afd7fd6fb3e6fe931ed",
+    "spread_threshold": 0.25,
+    "trained_stage1": {
+      "metrics": {
+        "AUROC": 94.93371212121214,
+        "Acc": 88.35182250396197,
+        "Brier": 8.97816340905089,
+        "PR-AUC": 94.17444272326235
+      },
+      "same_direction_wrong_n": 96,
+      "same_direction_wrong_without_route_n": 92,
+      "spread_n": 174,
+      "wrong_without_route_n": 92
+    }
+  },
+  "metrics_scale": "AUROC and accuracy 0-100; Brier multiplied by 100",
+  "small_cohort_confirmations": [
+    {
+      "all_stages_brier_x100": 16.27,
+      "cohort": "historical_preview_48",
+      "native_brier_x100": 9.99,
+      "selection": "Stage 3 setting; paired interval crosses zero",
+      "stage1_brier_x100": 16.5,
+      "stage3_brier_x100": 8.86,
+      "stage5_brier_x100": 9.85
+    },
+    {
+      "candidate_stage5_brier_x100": 13.19,
+      "cohort": "independent_96_a",
+      "delta_ci95_x100": [
+        -1.5,
+        2.83
+      ],
+      "native_brier_x100": 12.62,
+      "selection": "native"
+    },
+    {
+      "candidate_stage5_brier_x100": 12.29,
+      "cohort": "independent_96_b",
+      "delta_ci95_x100": [
+        -1.59,
+        3.67
+      ],
+      "native_brier_x100": 11.32,
+      "selection": "native"
+    },
+    {
+      "candidate_stage5_brier_x100": 7.44,
+      "cohort": "independent_48",
+      "delta_ci95_x100": [
+        -0.88,
+        3.63
+      ],
+      "native_brier_x100": 6.46,
+      "selection": "native"
+    }
+  ],
+  "source_historical_report_sha256": "c5a93024e162ce5af47e890a5ffa45ada0dd9cc30d4053ddf68d744b4ce71c10",
+  "stage3_verification_diagnostic": [
+    {
+      "all_verified_accuracy_percent": 74.18,
+      "all_verified_auroc_percent": 80.08,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 85.05,
+      "contradiction_auroc_percent": 87.35,
+      "contradiction_brier_x100": 14.08,
+      "contradiction_n": 194,
+      "setting": "native_verifier"
+    },
+    {
+      "all_verified_accuracy_percent": 56.97,
+      "all_verified_auroc_percent": 59.68,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 50.52,
+      "contradiction_auroc_percent": 65.86,
+      "contradiction_brier_x100": 40.94,
+      "contradiction_n": 194,
+      "setting": "trained_8b_earlier_a"
+    },
+    {
+      "all_verified_accuracy_percent": 64.54,
+      "all_verified_auroc_percent": 69.3,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 73.71,
+      "contradiction_auroc_percent": 73.3,
+      "contradiction_brier_x100": 22.12,
+      "contradiction_n": 194,
+      "setting": "trained_8b_earlier_b"
+    },
+    {
+      "all_verified_accuracy_percent": 66.27,
+      "all_verified_auroc_percent": 69.0,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 77.32,
+      "contradiction_auroc_percent": 76.02,
+      "contradiction_brier_x100": 19.9,
+      "contradiction_n": 194,
+      "setting": "trained_8b_later"
+    },
+    {
+      "all_verified_accuracy_percent": 67.3,
+      "all_verified_auroc_percent": 70.63,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 73.71,
+      "contradiction_auroc_percent": 78.91,
+      "contradiction_brier_x100": 20.49,
+      "contradiction_n": 194,
+      "setting": "trained_32b_earlier"
+    },
+    {
+      "all_verified_accuracy_percent": 68.33,
+      "all_verified_auroc_percent": 74.42,
+      "all_verified_n": 581,
+      "contradiction_accuracy_percent": 79.9,
+      "contradiction_auroc_percent": 84.01,
+      "contradiction_brier_x100": 18.54,
+      "contradiction_n": 194,
+      "setting": "trained_32b_later"
+    }
+  ],
+  "stage5_fixed_native_chain_diagnostic": [
+    {
+      "chain_auroc_percent": 74.09,
+      "chain_brier_x100": 20.94,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.72,
+      "final_n": 1262,
+      "setting": "native",
+      "weighted_auroc_percent": 79.08
+    },
+    {
+      "chain_auroc_percent": 61.98,
+      "chain_brier_x100": 30.14,
+      "divergent_n": 387,
+      "final_auroc_percent": 92.67,
+      "final_n": 1262,
+      "setting": "closed_book_8b",
+      "weighted_auroc_percent": 69.96
+    },
+    {
+      "chain_auroc_percent": 65.31,
+      "chain_brier_x100": 22.68,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.06,
+      "final_n": 1262,
+      "setting": "base_8b",
+      "weighted_auroc_percent": 75.09
+    },
+    {
+      "chain_auroc_percent": 72.01,
+      "chain_brier_x100": 23.96,
+      "divergent_n": 387,
+      "final_auroc_percent": 92.87,
+      "final_n": 1262,
+      "setting": "trained_8b_earlier",
+      "weighted_auroc_percent": 76.84
+    },
+    {
+      "chain_auroc_percent": 73.99,
+      "chain_brier_x100": 22.47,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.35,
+      "final_n": 1262,
+      "setting": "trained_8b_later_a",
+      "weighted_auroc_percent": 78.7
+    },
+    {
+      "chain_auroc_percent": 73.03,
+      "chain_brier_x100": 22.93,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.44,
+      "final_n": 1262,
+      "setting": "trained_8b_later_b",
+      "weighted_auroc_percent": 78.11
+    },
+    {
+      "chain_auroc_percent": 73.69,
+      "chain_brier_x100": 22.62,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.28,
+      "final_n": 1262,
+      "setting": "trained_8b_later_c",
+      "weighted_auroc_percent": 78.6
+    },
+    {
+      "chain_auroc_percent": 68.66,
+      "chain_brier_x100": 26.89,
+      "divergent_n": 387,
+      "final_auroc_percent": 92.92,
+      "final_n": 1262,
+      "setting": "base_32b",
+      "weighted_auroc_percent": 77.04
+    },
+    {
+      "chain_auroc_percent": 68.83,
+      "chain_brier_x100": 26.5,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.07,
+      "final_n": 1262,
+      "setting": "trained_32b_earlier",
+      "weighted_auroc_percent": 77.94
+    },
+    {
+      "chain_auroc_percent": 68.7,
+      "chain_brier_x100": 25.77,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.23,
+      "final_n": 1262,
+      "setting": "trained_32b_later_a",
+      "weighted_auroc_percent": 77.52
+    },
+    {
+      "chain_auroc_percent": 69.54,
+      "chain_brier_x100": 25.39,
+      "divergent_n": 387,
+      "final_auroc_percent": 93.01,
+      "final_n": 1262,
+      "setting": "trained_32b_later_b",
+      "weighted_auroc_percent": 76.75
+    }
+  ]
+}

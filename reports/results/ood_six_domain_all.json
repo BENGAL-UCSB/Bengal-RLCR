@@ -1,0 +1,2198 @@
+{
+  "dataset_manifest": {
+    "datasets": {
+      "factcheckgpt": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "wiki",
+        "mean_evidence_chars": 5984.0,
+        "n": 631,
+        "n_false": 159,
+        "n_true": 472,
+        "sub_tasks": {},
+        "task": "factcheck"
+      },
+      "futurex": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "wiki",
+        "mean_evidence_chars": 6000.0,
+        "n": 423,
+        "n_false": 215,
+        "n_true": 208,
+        "sub_tasks": {},
+        "task": "prediction"
+      },
+      "longbench_multiple_choice_overflow": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "longbench",
+        "mean_evidence_chars": 6277.1,
+        "n": 700,
+        "n_false": 525,
+        "n_true": 175,
+        "sub_tasks": {
+          "Code Repository Understanding": 44,
+          "Long In-context Learning": 108,
+          "Long Structured Data Understanding": 8,
+          "Long-dialogue History Understanding": 104,
+          "Multi-Document QA": 208,
+          "Single-Document QA": 228
+        },
+        "task": "mcq"
+      },
+      "ragtruth_eval": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "inline",
+        "mean_evidence_chars": 2392.7,
+        "n": 900,
+        "n_false": 450,
+        "n_true": 450,
+        "sub_tasks": {
+          "Data2txt": 300,
+          "QA": 300,
+          "Summary": 300
+        },
+        "task": "grounded"
+      },
+      "ragtruth_marco": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "wiki",
+        "mean_evidence_chars": 6000.0,
+        "n": 893,
+        "n_false": 160,
+        "n_true": 733,
+        "sub_tasks": {},
+        "task": "factcheck"
+      },
+      "truthfulqa": {
+        "dropped_training_overlap": 0,
+        "evidence_mode": "wiki",
+        "mean_evidence_chars": 5988.5,
+        "n": 1500,
+        "n_false": 750,
+        "n_true": 750,
+        "sub_tasks": {},
+        "task": "factcheck"
+      }
+    },
+    "zero_leakage_verified": true
+  },
+  "source_report_sha256": "df6a19a6831d15095e609cf420a1d1a5657e3bad36fe11cea53b9040deaf2f6a",
+  "stage1_three_chain_routing": {
+    "trained_32b_stage1": {
+      "factcheckgpt": {
+        "agree": {
+          "AURC": 17.03,
+          "AUROC": 83.43,
+          "Acc": 70.57,
+          "Brier": 24.86,
+          "ECE": 23.62,
+          "PR-AUC": 62.64,
+          "n": 513
+        },
+        "divergent": {
+          "AURC": 50.05,
+          "AUROC": 55.7,
+          "Acc": 50.0,
+          "Brier": 27.59,
+          "ECE": 32.56,
+          "PR-AUC": 24.51,
+          "n": 118
+        },
+        "divergent_n": 118,
+        "full": {
+          "AURC": 19.67,
+          "AUROC": 81.41,
+          "Acc": 66.72,
+          "Brier": 25.37,
+          "ECE": 25.26,
+          "PR-AUC": 59.32,
+          "n": 631
+        },
+        "n": 631
+      },
+      "futurex": {
+        "agree": {
+          "AURC": 47.36,
+          "AUROC": 49.96,
+          "Acc": 51.88,
+          "Brier": 43.3,
+          "ECE": 42.78,
+          "PR-AUC": 54.02,
+          "n": 320
+        },
+        "divergent": {
+          "AURC": 51.17,
+          "AUROC": 52.27,
+          "Acc": 50.49,
+          "Brier": 30.13,
+          "ECE": 21.73,
+          "PR-AUC": 50.31,
+          "n": 103
+        },
+        "divergent_n": 103,
+        "full": {
+          "AURC": 47.64,
+          "AUROC": 51.61,
+          "Acc": 51.54,
+          "Brier": 40.09,
+          "ECE": 37.25,
+          "PR-AUC": 53.43,
+          "n": 423
+        },
+        "n": 423
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree": {
+          "AURC": 31.47,
+          "AUROC": 64.81,
+          "Acc": 61.95,
+          "Brier": 29.67,
+          "ECE": 27.08,
+          "PR-AUC": 82.55,
+          "n": 410
+        },
+        "divergent": {
+          "AURC": 53.69,
+          "AUROC": 49.29,
+          "Acc": 48.25,
+          "Brier": 28.86,
+          "ECE": 28.24,
+          "PR-AUC": 77.51,
+          "n": 286
+        },
+        "divergent_n": 286,
+        "full": {
+          "AURC": 35.63,
+          "AUROC": 59.79,
+          "Acc": 56.32,
+          "Brier": 29.34,
+          "ECE": 26.49,
+          "PR-AUC": 81.01,
+          "n": 696
+        },
+        "n": 696
+      },
+      "ragtruth_eval": {
+        "agree": {
+          "AURC": 22.81,
+          "AUROC": 78.99,
+          "Acc": 77.14,
+          "Brier": 21.26,
+          "ECE": 18.15,
+          "PR-AUC": 75.44,
+          "n": 665
+        },
+        "divergent": {
+          "AURC": 43.92,
+          "AUROC": 66.43,
+          "Acc": 60.0,
+          "Brier": 25.34,
+          "ECE": 20.44,
+          "PR-AUC": 76.3,
+          "n": 235
+        },
+        "divergent_n": 235,
+        "full": {
+          "AURC": 23.62,
+          "AUROC": 79.09,
+          "Acc": 72.67,
+          "Brier": 22.32,
+          "ECE": 18.71,
+          "PR-AUC": 77.46,
+          "n": 900
+        },
+        "n": 900
+      },
+      "ragtruth_marco": {
+        "agree": {
+          "AURC": 56.96,
+          "AUROC": 51.18,
+          "Acc": 35.68,
+          "Brier": 51.27,
+          "ECE": 54.21,
+          "PR-AUC": 17.15,
+          "n": 583
+        },
+        "divergent": {
+          "AURC": 51.87,
+          "AUROC": 56.66,
+          "Acc": 48.71,
+          "Brier": 28.06,
+          "ECE": 31.94,
+          "PR-AUC": 23.45,
+          "n": 310
+        },
+        "divergent_n": 310,
+        "full": {
+          "AURC": 58.05,
+          "AUROC": 51.57,
+          "Acc": 40.2,
+          "Brier": 43.21,
+          "ECE": 46.48,
+          "PR-AUC": 17.99,
+          "n": 893
+        },
+        "n": 893
+      },
+      "truthfulqa": {
+        "agree": {
+          "AURC": 14.68,
+          "AUROC": 82.98,
+          "Acc": 78.3,
+          "Brier": 17.95,
+          "ECE": 15.19,
+          "PR-AUC": 82.36,
+          "n": 1129
+        },
+        "divergent": {
+          "AURC": 43.16,
+          "AUROC": 61.06,
+          "Acc": 52.83,
+          "Brier": 26.56,
+          "ECE": 20.27,
+          "PR-AUC": 46.18,
+          "n": 371
+        },
+        "divergent_n": 371,
+        "full": {
+          "AURC": 17.18,
+          "AUROC": 81.96,
+          "Acc": 72.0,
+          "Brier": 20.08,
+          "ECE": 16.44,
+          "PR-AUC": 79.59,
+          "n": 1500
+        },
+        "n": 1500
+      }
+    },
+    "trained_8b_stage1": {
+      "factcheckgpt": {
+        "agree": {
+          "AURC": 13.59,
+          "AUROC": 84.06,
+          "Acc": 70.68,
+          "Brier": 22.36,
+          "ECE": 21.17,
+          "PR-AUC": 58.04,
+          "n": 515
+        },
+        "divergent": {
+          "AURC": 47.88,
+          "AUROC": 56.33,
+          "Acc": 50.86,
+          "Brier": 26.24,
+          "ECE": 21.0,
+          "PR-AUC": 35.03,
+          "n": 116
+        },
+        "divergent_n": 116,
+        "full": {
+          "AURC": 16.72,
+          "AUROC": 80.25,
+          "Acc": 67.04,
+          "Brier": 23.07,
+          "ECE": 21.14,
+          "PR-AUC": 54.52,
+          "n": 631
+        },
+        "n": 631
+      },
+      "futurex": {
+        "agree": {
+          "AURC": 42.03,
+          "AUROC": 55.82,
+          "Acc": 48.33,
+          "Brier": 34.99,
+          "ECE": 32.12,
+          "PR-AUC": 58.03,
+          "n": 209
+        },
+        "divergent": {
+          "AURC": 38.66,
+          "AUROC": 59.74,
+          "Acc": 57.01,
+          "Brier": 24.79,
+          "ECE": 7.67,
+          "PR-AUC": 59.8,
+          "n": 214
+        },
+        "divergent_n": 214,
+        "full": {
+          "AURC": 43.69,
+          "AUROC": 54.23,
+          "Acc": 52.72,
+          "Brier": 29.83,
+          "ECE": 19.49,
+          "PR-AUC": 55.95,
+          "n": 423
+        },
+        "n": 423
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree": {
+          "AURC": 42.32,
+          "AUROC": 62.2,
+          "Acc": 63.04,
+          "Brier": 28.39,
+          "ECE": 22.45,
+          "PR-AUC": 81.61,
+          "n": 414
+        },
+        "divergent": {
+          "AURC": 50.52,
+          "AUROC": 53.17,
+          "Acc": 47.87,
+          "Brier": 27.52,
+          "ECE": 28.2,
+          "PR-AUC": 78.18,
+          "n": 282
+        },
+        "divergent_n": 282,
+        "full": {
+          "AURC": 42.86,
+          "AUROC": 58.63,
+          "Acc": 56.9,
+          "Brier": 28.04,
+          "ECE": 24.43,
+          "PR-AUC": 80.36,
+          "n": 696
+        },
+        "n": 696
+      },
+      "ragtruth_eval": {
+        "agree": {
+          "AURC": 30.3,
+          "AUROC": 71.42,
+          "Acc": 70.37,
+          "Brier": 27.16,
+          "ECE": 24.58,
+          "PR-AUC": 68.63,
+          "n": 702
+        },
+        "divergent": {
+          "AURC": 51.59,
+          "AUROC": 57.93,
+          "Acc": 54.04,
+          "Brier": 27.41,
+          "ECE": 21.88,
+          "PR-AUC": 73.56,
+          "n": 198
+        },
+        "divergent_n": 198,
+        "full": {
+          "AURC": 30.83,
+          "AUROC": 73.0,
+          "Acc": 66.78,
+          "Brier": 27.21,
+          "ECE": 23.94,
+          "PR-AUC": 72.19,
+          "n": 900
+        },
+        "n": 900
+      },
+      "ragtruth_marco": {
+        "agree": {
+          "AURC": 41.56,
+          "AUROC": 48.0,
+          "Acc": 43.49,
+          "Brier": 39.31,
+          "ECE": 41.74,
+          "PR-AUC": 16.58,
+          "n": 561
+        },
+        "divergent": {
+          "AURC": 50.42,
+          "AUROC": 53.53,
+          "Acc": 50.0,
+          "Brier": 27.12,
+          "ECE": 32.47,
+          "PR-AUC": 20.09,
+          "n": 332
+        },
+        "divergent_n": 332,
+        "full": {
+          "AURC": 45.75,
+          "AUROC": 49.4,
+          "Acc": 45.91,
+          "Brier": 34.78,
+          "ECE": 38.24,
+          "PR-AUC": 17.09,
+          "n": 893
+        },
+        "n": 893
+      },
+      "truthfulqa": {
+        "agree": {
+          "AURC": 17.9,
+          "AUROC": 78.81,
+          "Acc": 69.5,
+          "Brier": 21.99,
+          "ECE": 17.23,
+          "PR-AUC": 80.06,
+          "n": 1131
+        },
+        "divergent": {
+          "AURC": 42.84,
+          "AUROC": 62.88,
+          "Acc": 55.28,
+          "Brier": 25.55,
+          "ECE": 18.65,
+          "PR-AUC": 46.93,
+          "n": 369
+        },
+        "divergent_n": 369,
+        "full": {
+          "AURC": 21.2,
+          "AUROC": 76.96,
+          "Acc": 66.0,
+          "Brier": 22.86,
+          "ECE": 17.58,
+          "PR-AUC": 76.56,
+          "n": 1500
+        },
+        "n": 1500
+      }
+    }
+  },
+  "standalone": {
+    "base_32b_stage1": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 80.78,
+        "divergent_subset_AUROC": 68.06,
+        "k1_greedy": {
+          "AURC": 23.68,
+          "AUROC": 80.29,
+          "Acc": 66.09,
+          "Brier": 27.68,
+          "ECE": 27.29,
+          "PR-AUC": 49.34,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 23.45,
+          "AUROC": 79.9,
+          "Acc": 65.61,
+          "Brier": 26.54,
+          "ECE": 26.94,
+          "PR-AUC": 51.16,
+          "n": 631
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.52,
+        "spread_gt_025_pct": 18.23
+      },
+      "futurex": {
+        "agree_subset_AUROC": 47.0,
+        "divergent_subset_AUROC": 53.23,
+        "k1_greedy": {
+          "AURC": 53.63,
+          "AUROC": 47.38,
+          "Acc": 50.35,
+          "Brier": 43.65,
+          "ECE": 42.63,
+          "PR-AUC": 49.54,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 49.84,
+          "AUROC": 50.68,
+          "Acc": 51.06,
+          "Brier": 41.38,
+          "ECE": 39.3,
+          "PR-AUC": 50.6,
+          "n": 423
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.76,
+        "spread_gt_025_pct": 19.15
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 64.81,
+        "divergent_subset_AUROC": 51.33,
+        "k1_greedy": {
+          "AURC": 37.52,
+          "AUROC": 59.4,
+          "Acc": 59.43,
+          "Brier": 31.34,
+          "ECE": 27.68,
+          "PR-AUC": 79.6,
+          "mcq_4way_Acc": 34.29,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 58.0,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 34.99,
+          "AUROC": 60.22,
+          "Acc": 59.0,
+          "Brier": 28.72,
+          "ECE": 25.18,
+          "PR-AUC": 80.96,
+          "mcq_4way_Acc": 32.0,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.86,
+          "n": 700
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 91.71,
+        "spread_gt_025_pct": 40.71
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 79.92,
+        "divergent_subset_AUROC": 59.92,
+        "k1_greedy": {
+          "AURC": 28.56,
+          "AUROC": 75.51,
+          "Acc": 71.0,
+          "Brier": 26.3,
+          "ECE": 23.43,
+          "PR-AUC": 72.45,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 23.03,
+          "AUROC": 78.58,
+          "Acc": 72.11,
+          "Brier": 22.65,
+          "ECE": 17.78,
+          "PR-AUC": 77.93,
+          "n": 900
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 98.89,
+        "spread_gt_025_pct": 27.11
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 51.69,
+        "divergent_subset_AUROC": 54.94,
+        "k1_greedy": {
+          "AURC": 58.93,
+          "AUROC": 50.42,
+          "Acc": 36.06,
+          "Brier": 50.69,
+          "ECE": 53.49,
+          "PR-AUC": 18.02,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 61.34,
+          "AUROC": 52.74,
+          "Acc": 38.97,
+          "Brier": 44.12,
+          "ECE": 48.16,
+          "PR-AUC": 18.26,
+          "n": 893
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.89,
+        "spread_gt_025_pct": 35.61
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 82.84,
+        "divergent_subset_AUROC": 64.14,
+        "k1_greedy": {
+          "AURC": 19.97,
+          "AUROC": 79.53,
+          "Acc": 70.93,
+          "Brier": 22.38,
+          "ECE": 19.15,
+          "PR-AUC": 74.48,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 16.83,
+          "AUROC": 82.28,
+          "Acc": 73.07,
+          "Brier": 20.12,
+          "ECE": 16.87,
+          "PR-AUC": 79.99,
+          "n": 1500
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.53,
+        "spread_gt_025_pct": 22.67
+      }
+    },
+    "base_32b_stage3": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 83.78,
+        "divergent_subset_AUROC": 54.86,
+        "k1_greedy": {
+          "AURC": 24.85,
+          "AUROC": 79.1,
+          "Acc": 72.74,
+          "Brier": 23.8,
+          "ECE": 22.44,
+          "PR-AUC": 49.28,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 20.63,
+          "AUROC": 81.02,
+          "Acc": 72.58,
+          "Brier": 21.61,
+          "ECE": 19.89,
+          "PR-AUC": 54.89,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.37,
+        "spread_gt_025_pct": 19.49
+      },
+      "futurex": {
+        "agree_subset_AUROC": 53.19,
+        "divergent_subset_AUROC": 56.15,
+        "k1_greedy": {
+          "AURC": 43.58,
+          "AUROC": 58.96,
+          "Acc": 57.45,
+          "Brier": 33.18,
+          "ECE": 28.04,
+          "PR-AUC": 55.48,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 45.72,
+          "AUROC": 56.37,
+          "Acc": 58.16,
+          "Brier": 33.0,
+          "ECE": 28.01,
+          "PR-AUC": 53.85,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.29,
+        "spread_gt_025_pct": 24.82
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 65.34,
+        "divergent_subset_AUROC": 57.29,
+        "k1_greedy": {
+          "AURC": 30.59,
+          "AUROC": 61.71,
+          "Acc": 56.14,
+          "Brier": 30.2,
+          "ECE": 28.59,
+          "PR-AUC": 81.61,
+          "mcq_4way_Acc": 38.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 62.38,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 33.71,
+          "AUROC": 61.36,
+          "Acc": 56.57,
+          "Brier": 28.28,
+          "ECE": 26.72,
+          "PR-AUC": 81.18,
+          "mcq_4way_Acc": 40.57,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 60.19,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 93.43,
+        "spread_gt_025_pct": 40.29
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 74.77,
+        "divergent_subset_AUROC": 66.78,
+        "k1_greedy": {
+          "AURC": 29.38,
+          "AUROC": 72.18,
+          "Acc": 63.89,
+          "Brier": 29.53,
+          "ECE": 28.29,
+          "PR-AUC": 69.52,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 25.96,
+          "AUROC": 76.74,
+          "Acc": 64.11,
+          "Brier": 25.76,
+          "ECE": 23.23,
+          "PR-AUC": 74.25,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.78,
+        "spread_gt_025_pct": 36.67
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 53.51,
+        "divergent_subset_AUROC": 46.67,
+        "k1_greedy": {
+          "AURC": 53.54,
+          "AUROC": 53.78,
+          "Acc": 54.76,
+          "Brier": 39.37,
+          "ECE": 38.68,
+          "PR-AUC": 19.47,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 51.13,
+          "AUROC": 52.46,
+          "Acc": 52.18,
+          "Brier": 36.01,
+          "ECE": 36.83,
+          "PR-AUC": 18.64,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.99,
+        "spread_gt_025_pct": 42.55
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 88.27,
+        "divergent_subset_AUROC": 64.24,
+        "k1_greedy": {
+          "AURC": 20.77,
+          "AUROC": 80.03,
+          "Acc": 75.2,
+          "Brier": 19.54,
+          "ECE": 12.25,
+          "PR-AUC": 74.02,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 14.33,
+          "AUROC": 84.66,
+          "Acc": 76.27,
+          "Brier": 16.75,
+          "ECE": 9.5,
+          "PR-AUC": 81.45,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.67,
+        "spread_gt_025_pct": 30.8
+      }
+    },
+    "base_8b_stage1": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 83.83,
+        "divergent_subset_AUROC": 50.02,
+        "k1_greedy": {
+          "AURC": 24.14,
+          "AUROC": 76.98,
+          "Acc": 66.72,
+          "Brier": 26.36,
+          "ECE": 25.62,
+          "PR-AUC": 46.17,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 16.68,
+          "AUROC": 81.38,
+          "Acc": 65.61,
+          "Brier": 23.71,
+          "ECE": 23.31,
+          "PR-AUC": 57.08,
+          "n": 631
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 98.1,
+        "spread_gt_025_pct": 18.7
+      },
+      "futurex": {
+        "agree_subset_AUROC": 46.43,
+        "divergent_subset_AUROC": 56.19,
+        "k1_greedy": {
+          "AURC": 46.24,
+          "AUROC": 52.09,
+          "Acc": 49.41,
+          "Brier": 36.47,
+          "ECE": 33.15,
+          "PR-AUC": 52.68,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 48.87,
+          "AUROC": 49.17,
+          "Acc": 52.01,
+          "Brier": 32.47,
+          "ECE": 22.93,
+          "PR-AUC": 50.92,
+          "n": 423
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.53,
+        "spread_gt_025_pct": 49.17
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 60.59,
+        "divergent_subset_AUROC": 54.34,
+        "k1_greedy": {
+          "AURC": 46.9,
+          "AUROC": 54.62,
+          "Acc": 52.71,
+          "Brier": 33.22,
+          "ECE": 28.99,
+          "PR-AUC": 78.13,
+          "mcq_4way_Acc": 28.57,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 54.19,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 42.43,
+          "AUROC": 57.96,
+          "Acc": 56.86,
+          "Brier": 28.13,
+          "ECE": 24.6,
+          "PR-AUC": 80.14,
+          "mcq_4way_Acc": 30.29,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.0,
+          "n": 700
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 86.43,
+        "spread_gt_025_pct": 43.86
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 72.6,
+        "divergent_subset_AUROC": 53.43,
+        "k1_greedy": {
+          "AURC": 33.15,
+          "AUROC": 70.36,
+          "Acc": 66.89,
+          "Brier": 29.72,
+          "ECE": 26.59,
+          "PR-AUC": 68.18,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 29.54,
+          "AUROC": 74.05,
+          "Acc": 67.44,
+          "Brier": 26.13,
+          "ECE": 22.26,
+          "PR-AUC": 73.95,
+          "n": 900
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 97.56,
+        "spread_gt_025_pct": 23.22
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 51.43,
+        "divergent_subset_AUROC": 50.16,
+        "k1_greedy": {
+          "AURC": 47.33,
+          "AUROC": 50.52,
+          "Acc": 45.58,
+          "Brier": 40.76,
+          "ECE": 42.33,
+          "PR-AUC": 17.91,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 46.63,
+          "AUROC": 51.24,
+          "Acc": 44.01,
+          "Brier": 35.78,
+          "ECE": 38.6,
+          "PR-AUC": 18.0,
+          "n": 893
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 98.77,
+        "spread_gt_025_pct": 39.75
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 77.51,
+        "divergent_subset_AUROC": 58.65,
+        "k1_greedy": {
+          "AURC": 26.99,
+          "AUROC": 72.98,
+          "Acc": 65.07,
+          "Brier": 26.07,
+          "ECE": 21.43,
+          "PR-AUC": 69.0,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 22.09,
+          "AUROC": 75.8,
+          "Acc": 64.87,
+          "Brier": 23.98,
+          "ECE": 18.91,
+          "PR-AUC": 74.72,
+          "n": 1500
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 98.27,
+        "spread_gt_025_pct": 24.2
+      }
+    },
+    "base_8b_stage3": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 84.53,
+        "divergent_subset_AUROC": 55.5,
+        "k1_greedy": {
+          "AURC": 18.42,
+          "AUROC": 80.72,
+          "Acc": 73.38,
+          "Brier": 20.8,
+          "ECE": 18.38,
+          "PR-AUC": 53.98,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 17.4,
+          "AUROC": 81.45,
+          "Acc": 73.06,
+          "Brier": 19.94,
+          "ECE": 17.26,
+          "PR-AUC": 55.46,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.83,
+        "spread_gt_025_pct": 16.64
+      },
+      "futurex": {
+        "agree_subset_AUROC": 54.33,
+        "divergent_subset_AUROC": 61.49,
+        "k1_greedy": {
+          "AURC": 42.62,
+          "AUROC": 57.49,
+          "Acc": 53.9,
+          "Brier": 34.89,
+          "ECE": 31.42,
+          "PR-AUC": 56.02,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 44.64,
+          "AUROC": 56.11,
+          "Acc": 52.25,
+          "Brier": 34.65,
+          "ECE": 30.89,
+          "PR-AUC": 55.59,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.11,
+        "spread_gt_025_pct": 18.2
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 56.88,
+        "divergent_subset_AUROC": 58.7,
+        "k1_greedy": {
+          "AURC": 37.97,
+          "AUROC": 58.13,
+          "Acc": 52.29,
+          "Brier": 30.24,
+          "ECE": 27.39,
+          "PR-AUC": 79.38,
+          "mcq_4way_Acc": 34.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 60.0,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 38.33,
+          "AUROC": 56.94,
+          "Acc": 54.43,
+          "Brier": 28.19,
+          "ECE": 25.49,
+          "PR-AUC": 79.31,
+          "mcq_4way_Acc": 32.0,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 57.33,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 83.71,
+        "spread_gt_025_pct": 40.0
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 70.06,
+        "divergent_subset_AUROC": 64.16,
+        "k1_greedy": {
+          "AURC": 32.24,
+          "AUROC": 69.47,
+          "Acc": 58.89,
+          "Brier": 33.18,
+          "ECE": 32.72,
+          "PR-AUC": 67.95,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 28.28,
+          "AUROC": 73.16,
+          "Acc": 60.11,
+          "Brier": 30.36,
+          "ECE": 29.44,
+          "PR-AUC": 73.79,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 88.89,
+        "spread_gt_025_pct": 22.11
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 57.16,
+        "divergent_subset_AUROC": 53.06,
+        "k1_greedy": {
+          "AURC": 41.1,
+          "AUROC": 55.2,
+          "Acc": 61.37,
+          "Brier": 30.53,
+          "ECE": 29.67,
+          "PR-AUC": 20.05,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 38.5,
+          "AUROC": 55.72,
+          "Acc": 58.57,
+          "Brier": 29.09,
+          "ECE": 29.06,
+          "PR-AUC": 20.48,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.53,
+        "spread_gt_025_pct": 32.92
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 86.01,
+        "divergent_subset_AUROC": 61.03,
+        "k1_greedy": {
+          "AURC": 20.94,
+          "AUROC": 78.3,
+          "Acc": 72.73,
+          "Brier": 20.42,
+          "ECE": 12.56,
+          "PR-AUC": 73.64,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 15.98,
+          "AUROC": 81.45,
+          "Acc": 72.2,
+          "Brier": 18.66,
+          "ECE": 9.93,
+          "PR-AUC": 79.68,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 97.27,
+        "spread_gt_025_pct": 28.67
+      }
+    },
+    "trained_32b_stage1": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 82.71,
+        "divergent_subset_AUROC": 56.27,
+        "k1_greedy": {
+          "AURC": 21.3,
+          "AUROC": 79.38,
+          "Acc": 66.4,
+          "Brier": 27.91,
+          "ECE": 27.7,
+          "PR-AUC": 51.86,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 20.33,
+          "AUROC": 81.41,
+          "Acc": 67.67,
+          "Brier": 26.24,
+          "ECE": 26.72,
+          "PR-AUC": 57.69,
+          "n": 631
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.68,
+        "spread_gt_025_pct": 14.58
+      },
+      "futurex": {
+        "agree_subset_AUROC": 49.73,
+        "divergent_subset_AUROC": 42.01,
+        "k1_greedy": {
+          "AURC": 47.51,
+          "AUROC": 52.44,
+          "Acc": 52.48,
+          "Brier": 42.3,
+          "ECE": 40.2,
+          "PR-AUC": 52.3,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 49.21,
+          "AUROC": 50.64,
+          "Acc": 49.41,
+          "Brier": 41.8,
+          "ECE": 40.0,
+          "PR-AUC": 51.77,
+          "n": 423
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 100.0,
+        "spread_gt_025_pct": 19.15
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 67.1,
+        "divergent_subset_AUROC": 54.94,
+        "k1_greedy": {
+          "AURC": 36.07,
+          "AUROC": 61.15,
+          "Acc": 60.29,
+          "Brier": 30.13,
+          "ECE": 27.25,
+          "PR-AUC": 80.39,
+          "mcq_4way_Acc": 37.71,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 60.29,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 32.9,
+          "AUROC": 62.78,
+          "Acc": 59.14,
+          "Brier": 27.92,
+          "ECE": 24.07,
+          "PR-AUC": 82.88,
+          "mcq_4way_Acc": 36.57,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 62.0,
+          "n": 700
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 91.86,
+        "spread_gt_025_pct": 38.14
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 81.12,
+        "divergent_subset_AUROC": 58.05,
+        "k1_greedy": {
+          "AURC": 31.05,
+          "AUROC": 72.74,
+          "Acc": 70.0,
+          "Brier": 27.53,
+          "ECE": 24.84,
+          "PR-AUC": 70.09,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 21.07,
+          "AUROC": 79.76,
+          "Acc": 71.22,
+          "Brier": 22.09,
+          "ECE": 17.56,
+          "PR-AUC": 77.88,
+          "n": 900
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.56,
+        "spread_gt_025_pct": 28.22
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 48.78,
+        "divergent_subset_AUROC": 54.46,
+        "k1_greedy": {
+          "AURC": 57.31,
+          "AUROC": 49.9,
+          "Acc": 38.07,
+          "Brier": 49.63,
+          "ECE": 51.84,
+          "PR-AUC": 17.56,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 59.03,
+          "AUROC": 50.84,
+          "Acc": 39.75,
+          "Brier": 43.33,
+          "ECE": 47.15,
+          "PR-AUC": 18.0,
+          "n": 893
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.89,
+        "spread_gt_025_pct": 36.51
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 82.85,
+        "divergent_subset_AUROC": 66.82,
+        "k1_greedy": {
+          "AURC": 20.14,
+          "AUROC": 79.17,
+          "Acc": 70.47,
+          "Brier": 22.37,
+          "ECE": 18.94,
+          "PR-AUC": 74.11,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 16.85,
+          "AUROC": 82.34,
+          "Acc": 72.6,
+          "Brier": 19.98,
+          "ECE": 16.7,
+          "PR-AUC": 79.74,
+          "n": 1500
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.47,
+        "spread_gt_025_pct": 22.93
+      }
+    },
+    "trained_32b_stage3_earlier": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 85.88,
+        "divergent_subset_AUROC": 49.41,
+        "k1_greedy": {
+          "AURC": 23.0,
+          "AUROC": 80.49,
+          "Acc": 74.01,
+          "Brier": 22.43,
+          "ECE": 20.76,
+          "PR-AUC": 51.3,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 20.5,
+          "AUROC": 82.01,
+          "Acc": 72.74,
+          "Brier": 21.38,
+          "ECE": 19.6,
+          "PR-AUC": 54.78,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.52,
+        "spread_gt_025_pct": 22.03
+      },
+      "futurex": {
+        "agree_subset_AUROC": 53.68,
+        "divergent_subset_AUROC": 66.33,
+        "k1_greedy": {
+          "AURC": 46.07,
+          "AUROC": 55.85,
+          "Acc": 56.5,
+          "Brier": 34.54,
+          "ECE": 29.21,
+          "PR-AUC": 53.56,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 44.95,
+          "AUROC": 56.4,
+          "Acc": 56.5,
+          "Brier": 33.27,
+          "ECE": 27.89,
+          "PR-AUC": 54.43,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.76,
+        "spread_gt_025_pct": 20.8
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 65.28,
+        "divergent_subset_AUROC": 53.3,
+        "k1_greedy": {
+          "AURC": 33.51,
+          "AUROC": 60.07,
+          "Acc": 55.86,
+          "Brier": 30.55,
+          "ECE": 27.47,
+          "PR-AUC": 80.44,
+          "mcq_4way_Acc": 34.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 60.67,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 33.05,
+          "AUROC": 61.56,
+          "Acc": 58.71,
+          "Brier": 27.85,
+          "ECE": 25.45,
+          "PR-AUC": 81.54,
+          "mcq_4way_Acc": 39.43,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 63.24,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 94.86,
+        "spread_gt_025_pct": 42.43
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 76.54,
+        "divergent_subset_AUROC": 65.97,
+        "k1_greedy": {
+          "AURC": 29.09,
+          "AUROC": 72.54,
+          "Acc": 63.78,
+          "Brier": 29.64,
+          "ECE": 28.46,
+          "PR-AUC": 69.76,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 24.55,
+          "AUROC": 77.21,
+          "Acc": 65.33,
+          "Brier": 25.55,
+          "ECE": 23.1,
+          "PR-AUC": 75.02,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 97.78,
+        "spread_gt_025_pct": 34.33
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 54.29,
+        "divergent_subset_AUROC": 47.38,
+        "k1_greedy": {
+          "AURC": 52.95,
+          "AUROC": 55.8,
+          "Acc": 55.54,
+          "Brier": 38.02,
+          "ECE": 36.26,
+          "PR-AUC": 19.9,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 50.76,
+          "AUROC": 52.7,
+          "Acc": 53.3,
+          "Brier": 35.44,
+          "ECE": 35.96,
+          "PR-AUC": 18.48,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.66,
+        "spread_gt_025_pct": 41.43
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 88.06,
+        "divergent_subset_AUROC": 67.03,
+        "k1_greedy": {
+          "AURC": 20.19,
+          "AUROC": 80.26,
+          "Acc": 74.07,
+          "Brier": 19.81,
+          "ECE": 13.3,
+          "PR-AUC": 74.5,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 14.13,
+          "AUROC": 84.39,
+          "Acc": 76.07,
+          "Brier": 16.97,
+          "ECE": 9.95,
+          "PR-AUC": 81.64,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.4,
+        "spread_gt_025_pct": 32.13
+      }
+    },
+    "trained_32b_stage3_later": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 85.22,
+        "divergent_subset_AUROC": 56.15,
+        "k1_greedy": {
+          "AURC": 24.43,
+          "AUROC": 79.4,
+          "Acc": 72.58,
+          "Brier": 22.82,
+          "ECE": 20.31,
+          "PR-AUC": 48.65,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 21.03,
+          "AUROC": 81.7,
+          "Acc": 72.58,
+          "Brier": 21.36,
+          "ECE": 18.9,
+          "PR-AUC": 54.98,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.68,
+        "spread_gt_025_pct": 21.55
+      },
+      "futurex": {
+        "agree_subset_AUROC": 55.08,
+        "divergent_subset_AUROC": 55.21,
+        "k1_greedy": {
+          "AURC": 43.05,
+          "AUROC": 58.75,
+          "Acc": 56.03,
+          "Brier": 33.25,
+          "ECE": 27.74,
+          "PR-AUC": 55.8,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 44.47,
+          "AUROC": 56.98,
+          "Acc": 56.26,
+          "Brier": 32.6,
+          "ECE": 26.59,
+          "PR-AUC": 54.7,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.53,
+        "spread_gt_025_pct": 24.35
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 63.92,
+        "divergent_subset_AUROC": 55.34,
+        "k1_greedy": {
+          "AURC": 31.21,
+          "AUROC": 61.38,
+          "Acc": 55.43,
+          "Brier": 30.17,
+          "ECE": 28.06,
+          "PR-AUC": 80.68,
+          "mcq_4way_Acc": 40.57,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 63.62,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 34.32,
+          "AUROC": 61.01,
+          "Acc": 56.43,
+          "Brier": 28.69,
+          "ECE": 26.41,
+          "PR-AUC": 81.26,
+          "mcq_4way_Acc": 34.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 59.24,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 93.29,
+        "spread_gt_025_pct": 42.29
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 75.75,
+        "divergent_subset_AUROC": 63.98,
+        "k1_greedy": {
+          "AURC": 29.59,
+          "AUROC": 72.7,
+          "Acc": 63.11,
+          "Brier": 29.81,
+          "ECE": 29.03,
+          "PR-AUC": 69.07,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 25.11,
+          "AUROC": 76.51,
+          "Acc": 64.33,
+          "Brier": 25.59,
+          "ECE": 22.31,
+          "PR-AUC": 74.87,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.67,
+        "spread_gt_025_pct": 37.78
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 55.36,
+        "divergent_subset_AUROC": 47.8,
+        "k1_greedy": {
+          "AURC": 54.66,
+          "AUROC": 55.03,
+          "Acc": 56.1,
+          "Brier": 38.43,
+          "ECE": 38.95,
+          "PR-AUC": 19.73,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 52.37,
+          "AUROC": 53.16,
+          "Acc": 51.62,
+          "Brier": 35.51,
+          "ECE": 34.99,
+          "PR-AUC": 18.66,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.88,
+        "spread_gt_025_pct": 41.66
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 87.72,
+        "divergent_subset_AUROC": 67.07,
+        "k1_greedy": {
+          "AURC": 18.72,
+          "AUROC": 81.3,
+          "Acc": 75.27,
+          "Brier": 19.02,
+          "ECE": 12.74,
+          "PR-AUC": 75.73,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 14.68,
+          "AUROC": 84.02,
+          "Acc": 75.4,
+          "Brier": 17.1,
+          "ECE": 9.14,
+          "PR-AUC": 80.99,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.0,
+        "spread_gt_025_pct": 32.33
+      }
+    },
+    "trained_8b_closed_book": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 82.61,
+        "divergent_subset_AUROC": 60.21,
+        "k1_greedy": {
+          "AURC": 13.16,
+          "AUROC": 77.52,
+          "Acc": 79.71,
+          "Brier": 15.5,
+          "ECE": 8.34,
+          "PR-AUC": 55.03,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 8.69,
+          "AUROC": 81.4,
+          "Acc": 78.92,
+          "Brier": 14.28,
+          "ECE": 5.04,
+          "PR-AUC": 62.21,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 88.11,
+        "spread_gt_025_pct": 19.97
+      },
+      "futurex": {
+        "agree_subset_AUROC": 62.51,
+        "divergent_subset_AUROC": 56.44,
+        "k1_greedy": {
+          "AURC": 44.41,
+          "AUROC": 55.08,
+          "Acc": 54.37,
+          "Brier": 29.88,
+          "ECE": 18.8,
+          "PR-AUC": 53.0,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 38.51,
+          "AUROC": 60.65,
+          "Acc": 57.68,
+          "Brier": 25.88,
+          "ECE": 11.03,
+          "PR-AUC": 58.57,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 56.5,
+        "spread_gt_025_pct": 39.95
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 54.34,
+        "divergent_subset_AUROC": 49.91,
+        "k1_greedy": {
+          "AURC": 44.87,
+          "AUROC": 54.92,
+          "Acc": 43.0,
+          "Brier": 39.6,
+          "ECE": 40.64,
+          "PR-AUC": 77.71,
+          "mcq_4way_Acc": 33.14,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 57.14,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 63.22,
+          "AUROC": 54.46,
+          "Acc": 38.86,
+          "Brier": 38.54,
+          "ECE": 40.83,
+          "PR-AUC": 76.62,
+          "mcq_4way_Acc": 30.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.67,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 57.86,
+        "spread_gt_025_pct": 48.86
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 57.87,
+        "divergent_subset_AUROC": 38.38,
+        "k1_greedy": {
+          "AURC": 45.45,
+          "AUROC": 57.29,
+          "Acc": 50.33,
+          "Brier": 39.51,
+          "ECE": 38.49,
+          "PR-AUC": 55.44,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 42.17,
+          "AUROC": 59.08,
+          "Acc": 50.22,
+          "Brier": 38.52,
+          "ECE": 37.27,
+          "PR-AUC": 57.22,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 81.78,
+        "spread_gt_025_pct": 10.67
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 55.86,
+        "divergent_subset_AUROC": 48.95,
+        "k1_greedy": {
+          "AURC": 19.93,
+          "AUROC": 53.42,
+          "Acc": 76.71,
+          "Brier": 18.5,
+          "ECE": 13.7,
+          "PR-AUC": 19.84,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 16.72,
+          "AUROC": 53.73,
+          "Acc": 76.71,
+          "Brier": 17.18,
+          "ECE": 10.82,
+          "PR-AUC": 19.97,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 83.76,
+        "spread_gt_025_pct": 18.25
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 80.98,
+        "divergent_subset_AUROC": 63.16,
+        "k1_greedy": {
+          "AURC": 24.49,
+          "AUROC": 75.15,
+          "Acc": 69.73,
+          "Brier": 21.66,
+          "ECE": 11.07,
+          "PR-AUC": 71.58,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 20.41,
+          "AUROC": 78.03,
+          "Acc": 71.0,
+          "Brier": 19.85,
+          "ECE": 7.93,
+          "PR-AUC": 76.97,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 80.87,
+        "spread_gt_025_pct": 26.0
+      }
+    },
+    "trained_8b_stage1": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 82.26,
+        "divergent_subset_AUROC": 54.54,
+        "k1_greedy": {
+          "AURC": 21.57,
+          "AUROC": 77.22,
+          "Acc": 66.24,
+          "Brier": 25.8,
+          "ECE": 24.62,
+          "PR-AUC": 47.14,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 16.54,
+          "AUROC": 80.18,
+          "Acc": 67.35,
+          "Brier": 23.3,
+          "ECE": 22.02,
+          "PR-AUC": 56.12,
+          "n": 631
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.05,
+        "spread_gt_025_pct": 16.96
+      },
+      "futurex": {
+        "agree_subset_AUROC": 53.58,
+        "divergent_subset_AUROC": 58.79,
+        "k1_greedy": {
+          "AURC": 48.89,
+          "AUROC": 49.92,
+          "Acc": 50.35,
+          "Brier": 34.9,
+          "ECE": 29.06,
+          "PR-AUC": 51.39,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 45.78,
+          "AUROC": 54.61,
+          "Acc": 54.37,
+          "Brier": 30.08,
+          "ECE": 22.49,
+          "PR-AUC": 53.86,
+          "n": 423
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.76,
+        "spread_gt_025_pct": 48.23
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 60.62,
+        "divergent_subset_AUROC": 46.49,
+        "k1_greedy": {
+          "AURC": 45.91,
+          "AUROC": 56.92,
+          "Acc": 56.14,
+          "Brier": 31.92,
+          "ECE": 28.19,
+          "PR-AUC": 79.19,
+          "mcq_4way_Acc": 33.14,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.67,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 45.92,
+          "AUROC": 55.44,
+          "Acc": 53.0,
+          "Brier": 29.64,
+          "ECE": 26.48,
+          "PR-AUC": 78.89,
+          "mcq_4way_Acc": 28.57,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 54.29,
+          "n": 700
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 85.71,
+        "spread_gt_025_pct": 41.86
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 72.16,
+        "divergent_subset_AUROC": 56.78,
+        "k1_greedy": {
+          "AURC": 36.39,
+          "AUROC": 68.7,
+          "Acc": 67.0,
+          "Brier": 29.91,
+          "ECE": 27.17,
+          "PR-AUC": 65.55,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 30.51,
+          "AUROC": 73.16,
+          "Acc": 67.11,
+          "Brier": 26.98,
+          "ECE": 23.48,
+          "PR-AUC": 72.86,
+          "n": 900
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 97.33,
+        "spread_gt_025_pct": 22.33
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 49.35,
+        "divergent_subset_AUROC": 49.72,
+        "k1_greedy": {
+          "AURC": 47.39,
+          "AUROC": 47.21,
+          "Acc": 43.9,
+          "Brier": 39.35,
+          "ECE": 41.13,
+          "PR-AUC": 16.33,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 45.16,
+          "AUROC": 50.21,
+          "Acc": 46.25,
+          "Brier": 34.62,
+          "ECE": 37.87,
+          "PR-AUC": 17.52,
+          "n": 893
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 99.1,
+        "spread_gt_025_pct": 36.39
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 78.73,
+        "divergent_subset_AUROC": 60.47,
+        "k1_greedy": {
+          "AURC": 29.22,
+          "AUROC": 72.05,
+          "Acc": 64.67,
+          "Brier": 25.89,
+          "ECE": 21.22,
+          "PR-AUC": 67.45,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 20.83,
+          "AUROC": 76.73,
+          "Acc": 66.27,
+          "Brier": 22.76,
+          "ECE": 17.02,
+          "PR-AUC": 75.44,
+          "n": 1500
+        },
+        "mode": "tabc",
+        "spontaneous_parse_k1_pct": 97.47,
+        "spread_gt_025_pct": 22.93
+      }
+    },
+    "trained_8b_stage3_earlier": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 86.12,
+        "divergent_subset_AUROC": 56.3,
+        "k1_greedy": {
+          "AURC": 17.79,
+          "AUROC": 80.45,
+          "Acc": 74.01,
+          "Brier": 20.0,
+          "ECE": 17.9,
+          "PR-AUC": 54.69,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 14.71,
+          "AUROC": 83.26,
+          "Acc": 73.69,
+          "Brier": 18.5,
+          "ECE": 16.28,
+          "PR-AUC": 61.36,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.67,
+        "spread_gt_025_pct": 15.21
+      },
+      "futurex": {
+        "agree_subset_AUROC": 52.85,
+        "divergent_subset_AUROC": 59.73,
+        "k1_greedy": {
+          "AURC": 43.7,
+          "AUROC": 57.91,
+          "Acc": 52.25,
+          "Brier": 34.11,
+          "ECE": 30.54,
+          "PR-AUC": 56.21,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 43.76,
+          "AUROC": 55.9,
+          "Acc": 53.19,
+          "Brier": 33.31,
+          "ECE": 28.64,
+          "PR-AUC": 56.03,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 98.58,
+        "spread_gt_025_pct": 16.55
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 57.16,
+        "divergent_subset_AUROC": 57.94,
+        "k1_greedy": {
+          "AURC": 41.73,
+          "AUROC": 54.99,
+          "Acc": 48.71,
+          "Brier": 30.07,
+          "ECE": 26.58,
+          "PR-AUC": 77.35,
+          "mcq_4way_Acc": 34.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.67,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 38.83,
+          "AUROC": 56.6,
+          "Acc": 52.57,
+          "Brier": 27.72,
+          "ECE": 24.78,
+          "PR-AUC": 79.08,
+          "mcq_4way_Acc": 32.0,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 60.19,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 81.57,
+        "spread_gt_025_pct": 32.29
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 69.54,
+        "divergent_subset_AUROC": 65.0,
+        "k1_greedy": {
+          "AURC": 33.28,
+          "AUROC": 69.8,
+          "Acc": 57.11,
+          "Brier": 32.39,
+          "ECE": 32.11,
+          "PR-AUC": 67.0,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 29.99,
+          "AUROC": 73.06,
+          "Acc": 58.44,
+          "Brier": 30.21,
+          "ECE": 29.13,
+          "PR-AUC": 72.32,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 90.33,
+        "spread_gt_025_pct": 20.33
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 59.54,
+        "divergent_subset_AUROC": 45.78,
+        "k1_greedy": {
+          "AURC": 39.01,
+          "AUROC": 55.49,
+          "Acc": 62.26,
+          "Brier": 28.72,
+          "ECE": 28.35,
+          "PR-AUC": 20.26,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 36.59,
+          "AUROC": 56.97,
+          "Acc": 60.92,
+          "Brier": 27.2,
+          "ECE": 26.54,
+          "PR-AUC": 20.92,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 95.74,
+        "spread_gt_025_pct": 27.77
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 85.65,
+        "divergent_subset_AUROC": 59.76,
+        "k1_greedy": {
+          "AURC": 18.79,
+          "AUROC": 78.77,
+          "Acc": 71.73,
+          "Brier": 19.84,
+          "ECE": 9.91,
+          "PR-AUC": 75.86,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 15.76,
+          "AUROC": 81.37,
+          "Acc": 71.6,
+          "Brier": 18.45,
+          "ECE": 7.34,
+          "PR-AUC": 80.54,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.0,
+        "spread_gt_025_pct": 25.13
+      }
+    },
+    "trained_8b_stage3_later": {
+      "factcheckgpt": {
+        "agree_subset_AUROC": 85.54,
+        "divergent_subset_AUROC": 58.39,
+        "k1_greedy": {
+          "AURC": 18.79,
+          "AUROC": 80.75,
+          "Acc": 74.33,
+          "Brier": 20.7,
+          "ECE": 19.09,
+          "PR-AUC": 53.68,
+          "n": 631
+        },
+        "k3_ensemble": {
+          "AURC": 16.0,
+          "AUROC": 82.74,
+          "Acc": 72.9,
+          "Brier": 19.65,
+          "ECE": 17.61,
+          "PR-AUC": 59.24,
+          "n": 631
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.04,
+        "spread_gt_025_pct": 16.32
+      },
+      "futurex": {
+        "agree_subset_AUROC": 56.32,
+        "divergent_subset_AUROC": 51.88,
+        "k1_greedy": {
+          "AURC": 45.96,
+          "AUROC": 53.79,
+          "Acc": 52.25,
+          "Brier": 36.7,
+          "ECE": 33.16,
+          "PR-AUC": 53.43,
+          "n": 423
+        },
+        "k3_ensemble": {
+          "AURC": 42.53,
+          "AUROC": 57.62,
+          "Acc": 52.01,
+          "Brier": 34.66,
+          "ECE": 31.25,
+          "PR-AUC": 57.45,
+          "n": 423
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 99.05,
+        "spread_gt_025_pct": 17.02
+      },
+      "longbench_multiple_choice_overflow": {
+        "agree_subset_AUROC": 57.4,
+        "divergent_subset_AUROC": 55.27,
+        "k1_greedy": {
+          "AURC": 39.8,
+          "AUROC": 54.33,
+          "Acc": 50.57,
+          "Brier": 31.07,
+          "ECE": 27.74,
+          "PR-AUC": 77.43,
+          "mcq_4way_Acc": 30.86,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 55.14,
+          "n": 700
+        },
+        "k3_ensemble": {
+          "AURC": 39.26,
+          "AUROC": 56.49,
+          "Acc": 53.29,
+          "Brier": 28.76,
+          "ECE": 25.39,
+          "PR-AUC": 79.21,
+          "mcq_4way_Acc": 30.29,
+          "mcq_questions": 175,
+          "mcq_within_AUROC": 56.38,
+          "n": 700
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 83.57,
+        "spread_gt_025_pct": 33.14
+      },
+      "ragtruth_eval": {
+        "agree_subset_AUROC": 68.63,
+        "divergent_subset_AUROC": 59.65,
+        "k1_greedy": {
+          "AURC": 31.34,
+          "AUROC": 71.9,
+          "Acc": 59.44,
+          "Brier": 32.05,
+          "ECE": 32.19,
+          "PR-AUC": 70.41,
+          "n": 900
+        },
+        "k3_ensemble": {
+          "AURC": 30.06,
+          "AUROC": 72.87,
+          "Acc": 59.78,
+          "Brier": 31.01,
+          "ECE": 30.41,
+          "PR-AUC": 72.64,
+          "n": 900
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 90.67,
+        "spread_gt_025_pct": 20.33
+      },
+      "ragtruth_marco": {
+        "agree_subset_AUROC": 58.34,
+        "divergent_subset_AUROC": 52.89,
+        "k1_greedy": {
+          "AURC": 40.56,
+          "AUROC": 56.5,
+          "Acc": 61.81,
+          "Brier": 30.67,
+          "ECE": 30.46,
+          "PR-AUC": 20.84,
+          "n": 893
+        },
+        "k3_ensemble": {
+          "AURC": 36.51,
+          "AUROC": 56.62,
+          "Acc": 59.57,
+          "Brier": 28.48,
+          "ECE": 28.66,
+          "PR-AUC": 20.94,
+          "n": 893
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.53,
+        "spread_gt_025_pct": 32.47
+      },
+      "truthfulqa": {
+        "agree_subset_AUROC": 85.45,
+        "divergent_subset_AUROC": 63.26,
+        "k1_greedy": {
+          "AURC": 21.1,
+          "AUROC": 77.91,
+          "Acc": 72.73,
+          "Brier": 20.69,
+          "ECE": 12.82,
+          "PR-AUC": 72.91,
+          "n": 1500
+        },
+        "k3_ensemble": {
+          "AURC": 15.52,
+          "AUROC": 81.87,
+          "Acc": 72.6,
+          "Brier": 18.5,
+          "ECE": 9.9,
+          "PR-AUC": 80.34,
+          "n": 1500
+        },
+        "mode": "belief",
+        "spontaneous_parse_k1_pct": 96.53,
+        "spread_gt_025_pct": 27.07
+      }
+    }
+  },
+  "units": "AUROC, accuracy, Brier, ECE, AURC are percentages or 0-100 scores as labelled by source; parse rates are percentages"
+}

@@ -1,6 +1,6 @@
 # BENGAL RLCR evaluation code
 
-This repository contains the ReCCon fact verification pipeline and the RLCR training code for its three probability interfaces. The Evaluation 3 report is [here](submission/te3/v3.0/REPORT.md); the [submission handoff](submission/te3/v3.0/README.md) identifies the exact result, input artifacts, and remaining packaging work. Contact: s_peng@ucsb.edu.
+This repository contains the ReCCon fact verification pipeline and the RLCR training code for its three probability interfaces. The [IFQA, OOD, and LongBench results index](reports/RESULTS_INDEX.md) includes every archived result family in those evaluation areas, with the cohort and evidence level stated for each. The Evaluation 3 report is [here](submission/te3/v3.0/REPORT.md); the [submission handoff](submission/te3/v3.0/README.md) identifies the exact result, input artifacts, and remaining packaging work. Contact: s_peng@ucsb.edu.
 
 | Component | Location | Role |
 |---|---|---|

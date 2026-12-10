@@ -1,0 +1,46 @@
+{
+  "results": {
+    "factcheckgpt_ood": {
+      "base": {
+        "accuracy": 0.7337559429477021,
+        "auroc_p_true": 0.7322780087410724,
+        "brier_p_true": 0.19149145007923932,
+        "ece_p_true": 0.12900950871632327,
+        "n": 631,
+        "parse_rate": 1.0,
+        "source_sha256": "055ec59d738d63c3c51bdd3976128c9d9a4f8def23aff6ab6d57ca666546fa80"
+      },
+      "trained": {
+        "accuracy": 0.7559429477020603,
+        "auroc_p_true": 0.7477814198912696,
+        "brier_p_true": 0.161395088748019,
+        "ece_p_true": 0.07773217115689372,
+        "n": 631,
+        "parse_rate": 1.0,
+        "source_sha256": "728996e24a121baee6c5a586c268046bebadc7fef384bae9d419d28ffed220e7"
+      }
+    },
+    "in_domain": {
+      "base": {
+        "accuracy": 0.6206088992974239,
+        "auroc_p_true": 0.664516478453784,
+        "brier_p_true": 0.27951943793911005,
+        "ece_p_true": 0.21045667447306793,
+        "n": 1708,
+        "parse_rate": 1.0,
+        "source_sha256": "bca3f5c9f37057bd3284d41f03512dfd476c3fd655503e175f8b98953a3b987a"
+      },
+      "trained": {
+        "accuracy": 0.6932084309133489,
+        "auroc_p_true": 0.7795633168612782,
+        "brier_p_true": 0.19253343091334893,
+        "ece_p_true": 0.04739461358313816,
+        "n": 1708,
+        "parse_rate": 1.0,
+        "source_sha256": "96212c9783a11d84e370bca1224d1c0ba7c37e6010a8bb5c7bbc7e3f76f9b12c"
+      }
+    }
+  },
+  "scope": "Standalone Boolean classifier; separate from ReCCon",
+  "units": "0-1 scale"
+}
