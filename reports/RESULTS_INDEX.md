@@ -88,6 +88,8 @@ The [later OOD matrix](results/ood_later_matrix_all.json) preserves all three ba
 
 The [standalone Boolean classifier file](results/boolean_calibration.json) reports the same-base FactCheckGPT OOD result separately: `P(true)` ECE **0.129 → 0.078** and Brier **0.191 → 0.161** on 631 claims. Its in-domain test result is included as context. These are truth-probability metrics; older summaries quoting 0.114 → 0.055 use a different derived-confidence ECE.
 
+The [reward-objective comparison](results/reward_objective_ablation.json) adds the accuracy-term arm on the same 1,708 in-domain and 631 FactCheckGPT OOD statements. On the OOD set, base / Brier-only / Brier-plus-accuracy give `P(true)` Brier **0.1915 / 0.1614 / 0.1576**, `P(true)` ECE **0.1290 / 0.0777 / 0.0701**, and accuracy **73.38% / 75.59% / 76.55%**. The in-domain results and source checksums are in the JSON. These are standalone 8B Boolean classifiers, not Stage 1/3/5 ReCCon scores; the small difference between the two reward arms is a point estimate without a paired uncertainty interval.
+
 The [GeopoliticalQA archive](results/geopoliticalqa_all.json) includes the earlier pilot and the completed base/control/mixed comparisons under cited and retrieved evidence. The validation set has 72 positive/negative pairs; the historical test has 48 pairs from 27 documents. In that test, **46 pairs are numeric-cloze and only two use original questions**. All three arms parsed every test row. Brier values below use the 0–100 scale; intervals resample documents.
 
 | Split and evidence | Base Brier | Control Brier | Mixed Brier | Mixed − control, 95% interval |
