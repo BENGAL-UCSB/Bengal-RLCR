@@ -2,6 +2,8 @@
 
 **Contact:** s_peng@ucsb.edu
 
+**Repository:** [alexps9/Bengal-RLCR](https://github.com/alexps9/Bengal-RLCR)
+
 **Technical report:** [Markdown](REPORT.md) · [Word](REPORT.docx) · [PDF](REPORT.pdf)
 
 **Complete result catalog:** [IFQA, OOD, and LongBench](../../../reports/RESULTS_INDEX.md)

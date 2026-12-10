@@ -4,7 +4,7 @@
 **Submission:** Third test and evaluation round  
 **Date:** December 9, 2026  
 **Point of contact:** s_peng@ucsb.edu  
-**Repository:** https://github.com/alexps9/Bengal (tag `evaluation-report`)
+**Repository:** https://github.com/alexps9/Bengal-RLCR (tag `evaluation-report`)
 
 ## 1. Technical Description of Research Innovation
 
