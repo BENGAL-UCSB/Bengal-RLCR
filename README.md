@@ -1,6 +1,6 @@
 # BENGAL RLCR
 
-Training, inference, and ReCCon integration for three probability interfaces: **Stage 1** chain truth, **Stage 3** candidate-answer truth, and **Stage 5** chain credibility. The editable [Evaluation 3 report](https://github.com/alexps9/Bengal-3nd-Eval) lives in its own Overleaf repository. Contact: s_peng@ucsb.edu.
+Training, inference, and ReCCon integration for three probability interfaces: **Stage 1** chain truth, **Stage 3** candidate-answer truth, and **Stage 5** chain credibility. Contact: s_peng@ucsb.edu.
 
 | Task | Start here | Output |
 |---|---|---|
