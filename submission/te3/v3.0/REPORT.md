@@ -3,17 +3,18 @@
 **Program:** IARPA BENGAL / IBM  
 **Submission:** Third test and evaluation round, v3.0  
 **Date:** December 9, 2026  
-**Point of contact:** s_peng@ucsb.edu
+**Point of contact:** s_peng@ucsb.edu  
+**Repository:** https://github.com/alexps9/Bengal (submission tag `v3.0`)
 
 ## 1. Technical Description of Research Innovation
 
-ReCCon evaluates a factual claim through three reasoning chains, checks disputed facts against retrieved evidence, and produces a probability that the claim is true. Reinforcement Learning with Calibration Rewards (RLCR) trains Qwen3-32B models for three probability interfaces: Stage 1 estimates `P(claim true)` for each chain; Stage 3 estimates the truth of candidate answers to verification questions; Stage 5 estimates the probability that each chain's binary verdict is correct. Training uses group-relative policy optimization with probability-sensitive rewards, including Brier score. The selected configuration uses RLCR-JOINT-32B, RLCR-QA-32B, and RLCR-CRED-32B-v5 checkpoint 34 (`s034`).
+**Evaluation 3's core research contribution is an RLCR-trained model for each of ReCCon's three probability interfaces, evaluated together on a fixed, matched IFQA cohort.** ReCCon checks a factual claim through three reasoning chains and retrieved evidence. Stage 1 estimates `P(claim true)` for each chain; Stage 3 estimates the truth of candidate answers to verification questions; Stage 5 estimates the probability that each chain's binary verdict is correct. Training uses group-relative policy optimization with probability-sensitive rewards, including Brier score. The selected configuration uses RLCR-JOINT-32B, RLCR-QA-32B, and RLCR-CRED-32B-v5 checkpoint 34 (`s034`), all based on Qwen3-32B.
 
 When the three chain probabilities differ by more than 0.25, ReCCon uses the Stage 5 credibility weights to form `p_weighted = Σ(w_i p_i) / Σw_i`. Other pipeline components retain their native implementation. A failed probability parse retains the available native score rather than inserting 0.5.
 
 ## 2. Example use case
 
-An IFQA claim asks whether adding 500 seats to Panther Field would bring its capacity to 2,000. ReCCon generates three assessments of the claim. If they disagree, it verifies the disputed capacity against retrieved evidence; Stage 3 scores candidate answers to that question, and Stage 5 estimates which chain verdicts are reliable. The output is a final truth probability with the chain and verification records available for review.
+One IFQA claim asks whether, without Shikoku, a **Portuguese vessel** carrying missionaries would have avoided a 1596 shipwreck there. The archived verification record identifies the vessel as the **Spanish galleon San Felipe**, contradicting that premise; the claim's gold label is false. The all-native final `P(true)` was **0.894**. In the selected `s034` run, the three chains assigned `P(true)` values of **0.00, 1.00, and 0.05**; Stage 5 assigned credibility weights of **0.95, 0.00, and 0.95**. Reweighting reduced the final `P(true)` to **0.025**. This archived example shows the credibility mechanism on one claim; the cohort-level result is reported below.
 
 ## 3. Experimental Results and Metrics
 
@@ -29,12 +30,16 @@ Relative to all-native, `s034` changes Brier by **−0.526** and AUROC by **+0.3
 
 ## 4. Self-assessment of Progress Towards Goals
 
-We trained models for all three interfaces and completed a same-cohort comparison of the integrated configuration. The observed Brier, AUROC, and accuracy favor `s034` over all-native ReCCon, but the Brier interval crosses zero. IFQA was also used during development, so this is a candidate result rather than independent confirmation.
+| Research objective | Progress at Evaluation 3 |
+|---|---|
+| Train probability models for all three ReCCon interfaces | Completed Stage 1, Stage 3, and Stage 5 Qwen3-32B checkpoints; the selected weights are hosted at a pinned Hugging Face revision. |
+| Improve final probability quality on a matched cohort | `s034` reduced observed Brier from 10.381 to 9.855 on the same 1,262 claims; the paired 95% interval crosses zero. |
+| Establish a training-specific and transferable benefit | Untrained Qwen3-32B controls and a document-separated confirmation set remain to be evaluated. |
 
-The comparison changes both model family and RLCR training. It cannot attribute the observed difference to training alone. An untrained Qwen3-32B control on the same inputs is still needed. The archived-output replay reproduces these metrics; a GPU-validated, end-to-end inference container remains outstanding.
+The comparison changes both base model and training, and IFQA was used during development. It therefore does not isolate an RLCR effect or establish a generalizable improvement. The GitHub repository contains the README, audit JSON, and replay code. A replay OCI image passed the GitHub Actions build/run workflow, but its artifact is not yet in the transfer folder. The three checkpoint sets are hosted separately; no weight bytes have been transferred into `Models/v3.0/`. A full GPU inference image has not been built or validated.
 
 ## 5. Plan for Next Period
 
-Run the untrained Qwen3-32B control with the same prompts, decoding, and frozen IFQA cohort. Compare untrained and trained models at Stages 1, 3, and 5, then measure the integrated pipeline with parse coverage and paired uncertainty. Confirm the selected setting on a document-separated set not used for tuning.
+Run untrained Qwen3-32B controls with the same prompts, decoding, and frozen IFQA cohort. Compare trained and untrained models at Stages 1, 3, and 5; then measure the integrated pipeline with parse coverage and paired uncertainty. Confirm the chosen setting on a document-separated set not used for tuning.
 
-Complete weight transfer and validate a non-root OCI inference image on the target six-A100 environment, including model loading, `/output` files, resource use, and successful exit. Update the submission only with results reproduced by that image.
+Transfer the checkpoint weights and replay image artifact, then build and validate a non-root, end-to-end inference image on the target six-A100 environment. Check model loading, `/output` files, resource use, and successful exit before updating the submitted results.
