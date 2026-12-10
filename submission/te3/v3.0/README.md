@@ -4,7 +4,7 @@
 
 **Repository:** [alexps9/Bengal-RLCR](https://github.com/alexps9/Bengal-RLCR)
 
-**Technical report:** [Markdown](REPORT.md) · [Word](REPORT.docx) · [PDF](REPORT.pdf)
+**Technical report:** [Overleaf source](https://github.com/alexps9/Bengal-3nd-Eval/tree/evaluation3-overleaf) (export the submission PDF from that project)
 
 **Complete result catalog:** [IFQA, OOD, and LongBench](../../../reports/RESULTS_INDEX.md)
 
@@ -36,11 +36,12 @@ The output should match the committed audit JSON. The replay uses Python 3.11 st
 
 | Item | Status |
 |---|---|
-| Code, README, report, result catalog, and IFQA audit | In this GitHub repository |
+| Code, README, result catalog, and IFQA audit | In this GitHub repository |
+| Editable report | In the separate Overleaf report repository |
 | Archived IFQA input files | Hosted separately; `fetch_inputs.py` verifies all 11 files |
 | Trained and untrained weights | Hosted separately; exact files and SHA-256 values are in the manifest |
 | CPU replay image | Build recipe and workflow in this repository; transfer the built image artifact separately |
 | Stage 1/3/5 GPU inference image | Build recipe and entry point in this repository; target GPU build and run still require validation |
 | Full ReCCon inference image | Requires retrieval, Layer 2, and integrated GPU validation |
 
-The transfer layout is `Models/`, `Data/`, `Containers/`, and `Results/`, each under the evaluation folder. Run `prepare_transfer.py` with verified input files to create the data archive, copy the report in all three formats, add the audit and weight manifest, and write SHA-256 lists. Pass `--image-tar` to include a separately built replay image. The transfer script never places model weights into GitHub.
+The transfer layout is `Models/`, `Data/`, `Containers/`, and `Results/`, each under the evaluation folder. Export the report PDF from Overleaf, then run `prepare_transfer.py --inputs /path/to/input --out /path/to/transfer --report-pdf /path/to/report.pdf` to create the data archive, copy the PDF, add the audit and weight manifest, and write SHA-256 lists. Pass `--image-tar` to include a separately built replay image. The transfer script never places model weights into GitHub.

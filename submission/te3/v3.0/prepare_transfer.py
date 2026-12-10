@@ -26,8 +26,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--inputs", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--report-pdf", required=True, type=Path,
+                        help="PDF exported from the separate Overleaf report repository")
     parser.add_argument("--image-tar", type=Path)
     args = parser.parse_args()
+
+    if args.report_pdf.is_symlink() or not args.report_pdf.is_file():
+        raise ValueError(f"Missing regular report PDF: {args.report_pdf}")
+    with args.report_pdf.open("rb") as report_file:
+        if report_file.read(5) != b"%PDF-":
+            raise ValueError(f"Invalid report PDF: {args.report_pdf}")
 
     audit_path = REPOSITORY / "reports/raw_json/ifqa_full32_same_cohort_20261208.json"
     audit = json.loads(audit_path.read_text())
@@ -78,13 +86,12 @@ def main() -> None:
         "Their individual SHA-256 values are recorded in the Results audit JSON.\n"
     )
 
-    for suffix in ("md", "docx", "pdf"):
-        shutil.copy2(REPOSITORY / f"submission/te3/v3.0/REPORT.{suffix}",
-                     result_dir / f"BENGAL_Evaluation_3_Technical_Report.{suffix}")
+    shutil.copy2(args.report_pdf, result_dir / "BENGAL_Evaluation_3_Technical_Report.pdf")
     shutil.copy2(audit_path, result_dir / audit_path.name)
     result_dir.joinpath("README.md").write_text(
         "# Evaluation 3 results\n\n"
-        "The technical report contains the five requested sections in Markdown, Word, and PDF. "
+        "The technical report PDF was exported from the separate Overleaf project "
+        "at https://github.com/alexps9/Bengal-3nd-Eval. "
         "`ifqa_full32_same_cohort_20261208.json` contains the expected replay result, "
         "input SHA-256 values, and matched-cohort fingerprint. "
         "The container writes `/output/ifqa_full32_same_cohort.json`.\n"

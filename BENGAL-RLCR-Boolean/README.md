@@ -1,6 +1,6 @@
 # RLCR training code
 
-This directory contains the GRPO implementation and reproducible recipe definitions for the three probability interfaces described in the [Evaluation 3 report](../submission/te3/v3.0/REPORT.md). The released source excludes training datasets, checkpoints, cluster job scripts, and logs. Supply those separately before training or inference.
+This directory contains the GRPO implementation and reproducible recipe definitions for the three probability interfaces described in the [Evaluation 3 report](https://github.com/alexps9/Bengal-3nd-Eval). The released source excludes training datasets, checkpoints, cluster job scripts, and logs. Supply those separately before training or inference.
 
 | Interface | Entrypoint | Historical recipe |
 |---|---|---|
