@@ -32,6 +32,9 @@ RUN python3 -m compileall -q /app/BTProp /app/BENGAL-RLCR-Boolean /app/delivery 
     && chown -R 1001:1001 /app
 
 USER 1001:1001
-ENV INPUT_ROOT=/output/input RUN_ROOT=/output/run RESULT_DIR=/output/results \
+ENV HOME=/output/home HF_HOME=/output/cache/huggingface \
+    XDG_CACHE_HOME=/output/cache TMPDIR=/output/tmp \
+    VLLM_CACHE_ROOT=/output/cache/vllm TORCHINDUCTOR_CACHE_DIR=/output/cache/torchinductor \
+    INPUT_ROOT=/output/input RUN_ROOT=/output/run RESULT_DIR=/output/results \
     INFER_STAGE=stage1 TP=2 GPU_UTIL=0.80 BOOTSTRAP=10000
 ENTRYPOINT ["python3", "/app/delivery/inference_entrypoint.py"]

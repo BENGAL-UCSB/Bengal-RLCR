@@ -526,6 +526,134 @@
       "revision": "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e",
       "subdirectory": "models/RLCR-CRED-32B-opt-s034",
       "total_size_bytes": 65540322317
+    },
+    "stage5_alternate": {
+      "files": [
+        {
+          "path": "models/RLCR-CRED-32B-opt/added_tokens.json",
+          "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "size_bytes": 707
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/config.json",
+          "sha256": "2925a152b6550e67e5282c37d76a17987f7d98537cbbcf1d609cee3b63a063b6",
+          "size_bytes": 730
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/generation_config.json",
+          "sha256": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+          "size_bytes": 214
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/merges.txt",
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "size_bytes": 1671853
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00001-of-00014.safetensors",
+          "sha256": "8b4bc7d5bd8e7f3026b7b810dc0e883caef49de41ee64c361857695d0e43260e",
+          "size_bytes": 4932307584
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00002-of-00014.safetensors",
+          "sha256": "238650e702bf00f0041e4efc47d3dc644ea63ee6700d86e989028f03b5b27bb4",
+          "size_bytes": 4875989696
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00003-of-00014.safetensors",
+          "sha256": "8441d81493014261330e7870bfc890702aa5b52dbdbd3016cb3d7a2869037c2d",
+          "size_bytes": 4875989720
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00004-of-00014.safetensors",
+          "sha256": "2a4e971e8d4830edbe8f70ec11a125bce6ff7ce10c0e66da570f3308ece1e4e2",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00005-of-00014.safetensors",
+          "sha256": "56e949f3caed6da200147f551273bbc072c15c80b47dd465c1e75b02392136bb",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00006-of-00014.safetensors",
+          "sha256": "7f6096c353997bbb3aa81fedd895089b55ea230543677d347cc45c0f3be21dac",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00007-of-00014.safetensors",
+          "sha256": "3f33e31509932ba4feddc69ab1729d702c6392d7c391b86d22fff1b5723dec93",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00008-of-00014.safetensors",
+          "sha256": "0b45c5cc712a2345967ef5241a3823051a1737ec5eceda37cad3fa6271e584ab",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00009-of-00014.safetensors",
+          "sha256": "68fa360eb5824eb7e928d8dadf571a194e2a0b3d14c758072e6986a9b3123c77",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00010-of-00014.safetensors",
+          "sha256": "e3ae49d0c90ae7bac1d1214cb01a661303dd1031b21e779a2787a7da2d197f54",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00011-of-00014.safetensors",
+          "sha256": "baf7e0a5e720738ddfe5d9000c6d2b9c9f14a87af2de7ea1bb3e642565f56601",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00012-of-00014.safetensors",
+          "sha256": "5b28ea5afdc09f18662afba177c750ef735a38b8e229b0adef680e72830a603f",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00013-of-00014.safetensors",
+          "sha256": "01cbe615a2ab34f24e79fc0ad9f5d0ae344218f56f08a5199735c8f03e55c040",
+          "size_bytes": 4875989752
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model-00014-of-00014.safetensors",
+          "sha256": "95b570885ac999822c0cdd73dd6467b379fbd11d9625d68805a619e242c5d058",
+          "size_bytes": 2080144040
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/model.safetensors.index.json",
+          "sha256": "4da1e52ddb6b80caa5409ee99ec1a97b36fcfc4e27e9f168bcb7209bfff47c95",
+          "size_bytes": 58330
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/special_tokens_map.json",
+          "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "size_bytes": 613
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/tokenizer.json",
+          "sha256": "67cc0080ffd7555f723f423c27cfef314e1ad9d335c8b79f465c5faba1ed478b",
+          "size_bytes": 11422821
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/tokenizer_config.json",
+          "sha256": "ec195e02a4733446a82377c02aa8d2ddc9b1baf2aa452a906d43dc615ee9b3da",
+          "size_bytes": 9788
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/trainer_state.json",
+          "sha256": "eb06dc74b56d680c92c3ba2df003460bda56f2acb6f223ddd71a7290ec78b2d6",
+          "size_bytes": 57858
+        },
+        {
+          "path": "models/RLCR-CRED-32B-opt/vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "size_bytes": 2776833
+        }
+      ],
+      "repo": "Alexps9yyy/rlcr4reccon",
+      "revision": "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e",
+      "subdirectory": "models/RLCR-CRED-32B-opt",
+      "total_size_bytes": 65540328307
     }
   },
   "schema": "bengal-model-artifacts"

@@ -18,7 +18,7 @@ def sha256(path: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--model", action="append", help="Manifest label: base, stage1, stage3, or stage5; default all")
+    parser.add_argument("--model", action="append", help="Manifest label: base, stage1, stage3, stage5, or stage5_alternate; default all")
     args = parser.parse_args()
     manifest = json.loads(Path(__file__).with_name("weights_manifest.json").read_text())
     names = args.model or list(manifest["models"])

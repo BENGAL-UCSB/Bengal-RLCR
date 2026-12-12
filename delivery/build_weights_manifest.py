@@ -13,6 +13,7 @@ MODELS = {
     "stage1": ("Alexps9yyy/rlcr4reccon", "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e", "models/RLCR-JOINT-32B-opt"),
     "stage3": ("Alexps9yyy/rlcr4reccon", "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e", "models/RLCR-QA-32B-opt"),
     "stage5": ("Alexps9yyy/rlcr4reccon", "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e", "models/RLCR-CRED-32B-opt-s034"),
+    "stage5_alternate": ("Alexps9yyy/rlcr4reccon", "9e8a3e1fde7ef381ed4f484601083c54c8f95c6e", "models/RLCR-CRED-32B-opt"),
 }
 
 

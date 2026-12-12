@@ -50,6 +50,11 @@ def prepare_run(source: Path, target: Path, ds: str, *, dry_run: bool = False) -
 
 
 def main() -> int:
+    # A mounted /output replaces the image directory; create all writable caches
+    # before vLLM, Transformers, or tempfile may use their defaults.
+    for directory in ("/output/home", "/output/tmp", "/output/cache/huggingface",
+                      "/output/cache/vllm", "/output/cache/torchinductor"):
+        Path(directory).mkdir(parents=True, exist_ok=True)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("stage1", "stage3", "stage5"),
                         default=os.environ.get("INFER_STAGE"), required="INFER_STAGE" not in os.environ)

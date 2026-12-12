@@ -1,6 +1,6 @@
 # Train the three probability interfaces
 
-This directory contains the GRPO trainer, reward functions, and the selected 32B recipes. The [technical report](https://github.com/alexps9/Bengal-3nd-Eval) and [result catalog](../reports/RESULTS_INDEX.md) are maintained separately from the training code. Model weights and training datasets are external; no GPU training is triggered by cloning this repository.
+This directory contains the GRPO trainer, reward functions, and the selected 32B recipes. The [result catalog](../reports/RESULTS_INDEX.md) is maintained separately from the training code. Model weights and training datasets are external; no GPU training is triggered by cloning this repository.
 
 | Interface | Training entry point | Recipe | DeepSpeed |
 |---|---|---|---|

@@ -2,9 +2,9 @@
 
 **Contact:** s_peng@ucsb.edu
 
-**Repository:** [alexps9/Bengal-RLCR](https://github.com/alexps9/Bengal-RLCR)
+**Repository:** [BENGAL-UCSB/Bengal-RLCR](https://github.com/BENGAL-UCSB/Bengal-RLCR)
 
-**Technical report:** [Overleaf source](https://github.com/alexps9/Bengal-3nd-Eval/tree/evaluation3-overleaf) (export the submission PDF from that project)
+**Technical report:** supplied as a PDF in the transfer package under `Results/v3.0/`.
 
 **Complete result catalog:** [IFQA, OOD, and LongBench](../reports/RESULTS_INDEX.md)
 
@@ -39,9 +39,9 @@ The output should match the committed audit JSON. The replay uses Python 3.11 st
 | Code, README, result catalog, and IFQA audit | In this GitHub repository |
 | Editable report | In the separate Overleaf report repository |
 | Archived IFQA input files | Hosted separately; `fetch_inputs.py` verifies all 11 files |
-| Trained and untrained weights | Hosted separately; exact files and SHA-256 values are in the manifest |
+| Trained, untrained, and alternate Stage 5 weights | Hosted separately; exact files and SHA-256 values are in the manifest |
 | CPU replay image | Build recipe and workflow in this repository; transfer the built image artifact separately |
 | Stage 1/3/5 GPU inference image | Build recipe and entry point in this repository; target GPU build and run still require validation |
-| Full ReCCon inference image | Requires retrieval, Layer 2, and integrated GPU validation |
+| Full ReCCon inference image | Requires the external judge, generator, and retrieval services plus integrated GPU validation |
 
-The transfer layout is `Models/`, `Data/`, `Containers/`, and `Results/`, each under the evaluation folder. Export the report PDF from Overleaf, then run `prepare_transfer.py --inputs /path/to/input --out /path/to/transfer --report-pdf /path/to/report.pdf` to create the data archive, copy the PDF, add the audit and weight manifest, and write SHA-256 lists. Pass `--image-tar` to include a separately built replay image. The transfer script never places model weights into GitHub.
+The transfer layout is `Models/v3.0/`, `Data/v3.0/`, `Containers/v3.0/`, and `Results/v3.0/`, plus a root README. Run `prepare_transfer.py --inputs /path/to/verified/ifqa --stage1-input /path/to/ifqa_stage1_input.parquet --out /path/to/transfer --report-pdf /path/to/report.pdf` to write both container recipes and the source build context, the frozen inputs, report, audit, weight manifest, and SHA-256 lists. Optional `--report-docx`, `--report-tex`, `--image-tar`, and `--inference-image-tar` include the corresponding files when available. The transfer script never puts model weight bytes in GitHub.

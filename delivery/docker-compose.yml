@@ -1,0 +1,23 @@
+services:
+  replay:
+    image: bengal-rlcr-replay:3.0
+    build:
+      context: ./build-context
+      dockerfile: delivery/Dockerfile.replay
+    volumes:
+      - ${HOST_OUTPUT_DIR:-./output}:/output
+  inference:
+    image: bengal-inference:3.0
+    build:
+      context: ./build-context
+      dockerfile: delivery/Dockerfile.inference
+    gpus: all
+    ipc: host
+    environment:
+      INFER_STAGE: ${INFER_STAGE:-stage1}
+      DATASET: ${DATASET:-ifqa}
+      MODEL_PATH: /models/selected
+      TP: ${TP:-2}
+    volumes:
+      - ${HOST_OUTPUT_DIR:-./output}:/output
+      - ${HOST_MODEL_DIR:-./models}:/models/selected:ro

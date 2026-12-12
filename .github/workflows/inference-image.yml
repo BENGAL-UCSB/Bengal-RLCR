@@ -29,9 +29,10 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
           df -h .
       - name: Build Linux image
-        run: docker build --platform linux/amd64 -f delivery/Dockerfile.inference -t bengal-inference .
+        run: docker build --platform linux/amd64 -f delivery/Dockerfile.inference -t bengal-inference:3.0 .
       - name: Check architecture, user, and entry point
         run: |
-          test "$(docker image inspect -f '{{.Architecture}}' bengal-inference)" = amd64
-          test "$(docker image inspect -f '{{.Config.User}}' bengal-inference)" = 1001:1001
-          docker run --rm --platform linux/amd64 bengal-inference --help >/dev/null
+          test "$(docker image inspect -f '{{.Architecture}}' bengal-inference:3.0)" = amd64
+          test "$(docker image inspect -f '{{.Config.User}}' bengal-inference:3.0)" = 1001:1001
+          mkdir -p .ci-output && chmod 777 .ci-output
+          docker run --rm --platform linux/amd64 -v "$PWD/.ci-output:/output" bengal-inference:3.0 --help >/dev/null

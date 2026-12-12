@@ -5,6 +5,7 @@ import argparse
 import gzip
 import json
 import shutil
+import subprocess
 import tarfile
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from fetch_inputs import FILES, sha256
 REPOSITORY = Path(__file__).resolve().parents[1]
 VERSION = "v3.0"
 INPUT_NAMES = sorted([*FILES, "full32/layer2.json"])
+STAGE1_SHA256 = "f2168382d39cd763b15791de0c986d784088b8c676cbe4cfff383343293154c6"
 
 
 def write_checksums(directory: Path) -> None:
@@ -27,8 +29,14 @@ def main() -> None:
     parser.add_argument("--inputs", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--report-pdf", required=True, type=Path,
-                        help="PDF exported from the separate Overleaf report repository")
+                        help="Final technical report PDF")
+    parser.add_argument("--report-docx", type=Path)
+    parser.add_argument("--report-tex", type=Path)
+    parser.add_argument("--stage1-input", required=True, type=Path,
+                        help="Frozen IFQA Stage 1 evidence Parquet from the pinned Hub revision")
+    parser.add_argument("--code-ref", default="HEAD", help="Git commit or tag to archive as both build contexts")
     parser.add_argument("--image-tar", type=Path)
+    parser.add_argument("--inference-image-tar", type=Path)
     args = parser.parse_args()
 
     if args.report_pdf.is_symlink() or not args.report_pdf.is_file():
@@ -36,6 +44,8 @@ def main() -> None:
     with args.report_pdf.open("rb") as report_file:
         if report_file.read(5) != b"%PDF-":
             raise ValueError(f"Invalid report PDF: {args.report_pdf}")
+    if not args.stage1_input.is_file() or sha256(args.stage1_input) != STAGE1_SHA256:
+        raise ValueError("Frozen Stage 1 IFQA input is missing or has the wrong SHA-256")
 
     audit_path = REPOSITORY / "reports/raw_json/ifqa_full32_same_cohort_20261208.json"
     audit = json.loads(audit_path.read_text())
@@ -59,8 +69,8 @@ def main() -> None:
 
     model_dir.joinpath("README.md").write_text(
         "# Hosted model sources\n\n"
-        "The adjacent `weights_manifest.json` identifies the base and trained Stage 1, "
-        "Stage 3, and Stage 5 files, their exact revisions, sizes, and SHA-256 values. "
+        "The adjacent `weights_manifest.json` identifies the base, trained Stage 1, "
+        "Stage 3, selected Stage 5, and alternate Stage 5 files with exact revisions and SHA-256 values. "
         "The model weights are hosted separately; no weight bytes are in this folder. "
         "Coordinate weight transfer with T&E.\n"
     )
@@ -83,33 +93,60 @@ def main() -> None:
         "# Frozen IFQA replay inputs\n\n"
         "Extract `ifqa_replay_inputs_v3.0.tar.gz` under `/output/input`. "
         "It contains 11 JSON files in `native/` and `full32/`. "
-        "Their individual SHA-256 values are recorded in the Results audit JSON.\n"
+        "Their individual SHA-256 values are recorded in the Results audit JSON. "
+        "`ifqa_stage1_input.parquet` is the separate frozen BM25 evidence input for GPU Stage 1; "
+        f"its SHA-256 is {STAGE1_SHA256}.\n"
     )
+    shutil.copy2(args.stage1_input, data_dir / "ifqa_stage1_input.parquet")
 
     shutil.copy2(args.report_pdf, result_dir / "BENGAL_Evaluation_3_Technical_Report.pdf")
+    for source, name in ((args.report_docx, "BENGAL_Evaluation_3_Technical_Report.docx"),
+                         (args.report_tex, "main.tex")):
+        if source:
+            if not source.is_file():
+                raise ValueError(f"Missing report source: {source}")
+            shutil.copy2(source, result_dir / name)
     shutil.copy2(audit_path, result_dir / audit_path.name)
+    shutil.copy2(REPOSITORY / "reports/RESULTS_INDEX.md", result_dir / "RESULTS_INDEX.md")
+    aggregate_dir = result_dir / "aggregates"
+    aggregate_dir.mkdir(exist_ok=True)
+    for source in sorted((REPOSITORY / "reports/results").glob("*.json")):
+        shutil.copy2(source, aggregate_dir / source.name)
     result_dir.joinpath("README.md").write_text(
         "# Evaluation 3 results\n\n"
-        "The technical report PDF was exported from the separate Overleaf project "
-        "at https://github.com/alexps9/Bengal-3nd-Eval. "
+        "The technical report PDF is included in this Results folder. Section 3.1 is "
+        "reproducible with the provided CPU replay and frozen inputs. Sections 3.2-3.4 "
+        "provide context from archived studies; not all raw generations are supplied. "
         "`ifqa_full32_same_cohort_20261208.json` contains the expected replay result, "
         "input SHA-256 values, and matched-cohort fingerprint. "
         "The container writes `/output/ifqa_full32_same_cohort.json`.\n"
     )
 
-    if args.image_tar is not None:
-        if not args.image_tar.is_file():
-            raise ValueError(f"Missing OCI image archive: {args.image_tar}")
-        shutil.copy2(args.image_tar, container_dir / "bengal-rlcr-replay-3.0.tar")
+    for source, target in ((args.image_tar, "bengal-rlcr-replay-3.0.tar"),
+                           (args.inference_image_tar, "bengal-inference-3.0.tar")):
+        if source is not None:
+            if not source.is_file():
+                raise ValueError(f"Missing OCI image archive: {source}")
+            shutil.copy2(source, container_dir / target)
+    for name in ("Dockerfile.replay", "Dockerfile.inference", "docker-compose.yml"):
+        shutil.copy2(REPOSITORY / "delivery" / name, container_dir / name)
+    commit = subprocess.check_output(["git", "-C", str(REPOSITORY), "rev-parse", args.code_ref + "^{}"], text=True).strip()
+    subprocess.run(["git", "-C", str(REPOSITORY), "archive", "--format=tar.gz",
+                    "--output", str(container_dir / "build-context.tar.gz"), args.code_ref], check=True)
+    root_readme = (REPOSITORY / "delivery/TRANSFER_README.md").read_text().replace("__CODE_COMMIT__", commit)
+    (args.out / "README.md").write_text(root_readme)
     container_dir.joinpath("README.md").write_text(
-        "# Archived-output replay image\n\n"
-        "`bengal-rlcr-replay-3.0.tar` is the linux/amd64 image when supplied. "
-        "It checks saved model outputs and does not perform trained-model inference. "
-        "See the GitHub Evaluation 3 README for runtime and resource requirements.\n"
+        "# Container build context and recipes\n\n"
+        "Unpack `build-context.tar.gz` into `build-context/` here. Build both images "
+        "using the commands in the transfer root README. `docker-compose.yml` is supplied "
+        "for local orchestration. Optional OCI tar files are present only if supplied "
+        "when this package was generated.\n"
     )
 
     for directory in (model_dir, data_dir, container_dir, result_dir):
         write_checksums(directory)
+    write_checksums(aggregate_dir)
+    write_checksums(args.out)
     print(f"Prepared verified {VERSION} transfer folders under {args.out}")
 
 

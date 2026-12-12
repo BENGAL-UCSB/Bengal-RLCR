@@ -52,6 +52,27 @@ files keep the order the experiments ran in). `--write DIR` writes them out.
 
 ## Where the sources come from
 
+- **FactCheckGPT** uses the held-out `eval_factcheckgpt.csv` from the Boolean
+  training source. `build_ood_eval_suite.py` reads its `statement` and `label`
+  columns, treats the string `true` as a true claim, and drops conflicting
+  duplicate statements. The resulting evaluation set has 631 claims. Its labels
+  are inherited from that CSV; this repository does not include a new human
+  audit of them.
+- **GeopoliticalQA** is derived from 415 publicly sourced geopolitical and
+  strategic-intelligence reports. The separate source package contains 5,525
+  document-grounded question-answer pairs and GPT-5.4 quality-judge scores;
+  the historical binary evaluation uses positive/negative pairs under cited or
+  retrieved evidence. See the source package's `data/geopoliticalqa/README.md`
+  for construction and labeling details. The source PDFs are distributed
+  separately from the derived artifacts.
+- **LongBench-QA document claims** come from the upstream `longbench_qa`
+  paragraph evaluation: the frozen sample-0 panel has 696 labelled standalone
+  claims from 125 questions and 53 documents. Labels are the upstream first-pass
+  Claude `right`/`wrong` judgments, not a human-audited gold set. The frozen
+  panel can be prepared with `BTProp/eval/prepare_longbench_qa.py` when the
+  upstream folder and original documents are supplied. It is distinct from
+  the LongBench multiple-choice option dataset below.
+
 - **FactCHD** (`zjunlp/FactCHD`, test split, 6960 items). Each response was
   rewritten by Claude Sonnet 4.6 into a standalone statement (the original is
   kept in `metadata.original_response`). A seed-42 sample of 500 accurate and
